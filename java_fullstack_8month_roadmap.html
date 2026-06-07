@@ -1,0 +1,698 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0E1A;--surface:#111827;--card:#151E2E;--border:#1E2D42;
+  --accent:#00D4FF;--accent2:#7C3AED;--accent3:#10B981;--accent4:#F59E0B;--accent5:#EF4444;
+  --text:#F1F5F9;--muted:#64748B;--soft:#94A3B8;
+}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+.hero{background:linear-gradient(135deg,#0A0E1A 0%,#0D1B35 50%,#0A0E1A 100%);padding:2.5rem 2rem 2rem;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(0,212,255,0.08) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-60px;left:20%;width:250px;height:250px;background:radial-gradient(circle,rgba(124,58,237,0.07) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);border-radius:20px;padding:4px 14px;font-size:11px;color:var(--accent);font-family:'JetBrains Mono',monospace;letter-spacing:0.5px;margin-bottom:1rem}
+.hero h1{font-size:2.2rem;font-weight:800;line-height:1.1;letter-spacing:-1px;margin-bottom:.5rem}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:var(--soft);font-size:.95rem;font-weight:400;max-width:600px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;padding:1.5rem 2rem;border-bottom:1px solid var(--border)}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;text-align:center;transition:border-color .2s}
+.stat:hover{border-color:var(--accent)}
+.stat-n{font-size:1.6rem;font-weight:800;font-family:'JetBrains Mono',monospace;line-height:1}
+.stat-l{font-size:.72rem;color:var(--muted);margin-top:4px;letter-spacing:.5px;text-transform:uppercase}
+.tabs{display:flex;gap:.5rem;padding:1.2rem 2rem;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.tab{flex-shrink:0;padding:.45rem 1.1rem;border-radius:20px;border:1px solid var(--border);font-size:.8rem;font-weight:500;cursor:pointer;transition:all .2s;background:transparent;color:var(--muted);font-family:'Syne',sans-serif;letter-spacing:.3px}
+.tab:hover{color:var(--text);border-color:var(--soft)}
+.tab.active{background:var(--accent);color:#000;border-color:var(--accent);font-weight:700}
+.main{padding:1.5rem 2rem;display:grid;grid-template-columns:280px 1fr;gap:1.5rem;min-height:500px}
+.sidebar{display:flex;flex-direction:column;gap:.6rem}
+.week-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.75rem 1rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.75rem}
+.week-item:hover{border-color:var(--soft);background:#1A2440}
+.week-item.active{border-color:var(--accent);background:rgba(0,212,255,0.06)}
+.week-num{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);min-width:28px}
+.week-title{font-size:.82rem;font-weight:500;line-height:1.3;flex:1}
+.week-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.content-panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;overflow-y:auto;max-height:580px}
+.phase-header{margin-bottom:1.5rem}
+.phase-tag{font-size:.7rem;font-family:'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase;margin-bottom:.5rem;display:block}
+.phase-title{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;margin-bottom:.4rem}
+.phase-sub{font-size:.85rem;color:var(--soft);line-height:1.6}
+.day-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-top:1.2rem}
+.day-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem;transition:border-color .2s}
+.day-card:hover{border-color:var(--accent)}
+.day-label{font-size:.68rem;font-family:'JetBrains Mono',monospace;color:var(--muted);margin-bottom:.4rem;letter-spacing:.5px}
+.day-topic{font-size:.88rem;font-weight:600;margin-bottom:.4rem;line-height:1.3}
+.day-tasks{list-style:none;padding:0}
+.day-tasks li{font-size:.75rem;color:var(--soft);padding:2px 0;display:flex;align-items:flex-start;gap:.4rem;line-height:1.4}
+.day-tasks li::before{content:'→';color:var(--accent);flex-shrink:0;margin-top:1px}
+.section-divider{height:1px;background:var(--border);margin:1.2rem 0}
+.tip-box{background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.2);border-radius:10px;padding:.9rem 1rem;margin-top:1rem}
+.tip-label{font-size:.68rem;font-family:'JetBrains Mono',monospace;color:var(--accent);letter-spacing:1px;margin-bottom:.4rem;display:block}
+.tip-text{font-size:.8rem;color:var(--soft);line-height:1.6}
+.progress-bar{width:100%;height:4px;background:var(--border);border-radius:2px;margin-top:.4rem;overflow:hidden}
+.progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.full-width-section{padding:0 2rem 2rem}
+.roadmap-phases{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+.phase-card{border-radius:12px;padding:1.2rem;border:1px solid var(--border);position:relative;overflow:hidden}
+.phase-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.p1::before{background:linear-gradient(90deg,#00D4FF,#0EA5E9)}
+.p2::before{background:linear-gradient(90deg,#7C3AED,#A855F7)}
+.p3::before{background:linear-gradient(90deg,#10B981,#34D399)}
+.p4::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.phase-card h3{font-size:.85rem;font-weight:700;margin-bottom:.35rem}
+.phase-card p{font-size:.75rem;color:var(--soft);line-height:1.5}
+.phase-weeks{font-size:.68rem;font-family:'JetBrains Mono',monospace;margin-top:.6rem}
+</style>
+
+<h2 class="sr-only">8-Month Java Full Stack Developer Roadmap — Day-wise study plan with interview prep, projects, and resume guidance</h2>
+
+<div class="hero">
+  <div class="badge">⟨ JAVA FULL STACK ⟩ 8-Month Roadmap</div>
+  <h1>Master Java Full Stack<br><span>Day by Day.</span></h1>
+  <p>Complete roadmap — from Java basics to cloud deployment. Every topic, every day, with interview prep, resume strategy, and real-world projects built in.</p>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-n" style="color:var(--accent)">240</div><div class="stat-l">Total Days</div></div>
+  <div class="stat"><div class="stat-n" style="color:var(--accent2)">34</div><div class="stat-l">Weeks</div></div>
+  <div class="stat"><div class="stat-n" style="color:var(--accent3)">12+</div><div class="stat-l">Projects</div></div>
+  <div class="stat"><div class="stat-n" style="color:var(--accent4)">500+</div><div class="stat-l">Interview Qs</div></div>
+  <div class="stat"><div class="stat-n" style="color:var(--accent5)">4</div><div class="stat-l">Phases</div></div>
+</div>
+
+<div class="full-width-section" style="padding-top:1.5rem">
+  <div class="roadmap-phases">
+    <div class="phase-card p1" style="background:rgba(0,212,255,0.04)">
+      <h3 style="color:var(--accent)">Phase 1 — Foundation</h3>
+      <p>Core Java, OOP, DSA, Git, SQL basics. Build the unbreakable base every senior dev expects.</p>
+      <div class="phase-weeks" style="color:var(--accent)">Week 1–8 · Days 1–56</div>
+    </div>
+    <div class="phase-card p2" style="background:rgba(124,58,237,0.04)">
+      <h3 style="color:var(--accent2)">Phase 2 — Backend</h3>
+      <p>Spring Boot, REST APIs, JPA/Hibernate, Security, Microservices, Kafka, Docker.</p>
+      <div class="phase-weeks" style="color:var(--accent2)">Week 9–18 · Days 57–126</div>
+    </div>
+    <div class="phase-card p3" style="background:rgba(16,185,129,0.04)">
+      <h3 style="color:var(--accent3)">Phase 3 — Frontend</h3>
+      <p>HTML/CSS, JavaScript ES6+, React.js, Redux, API integration, Responsive Design.</p>
+      <div class="phase-weeks" style="color:var(--accent3)">Week 19–26 · Days 127–182</div>
+    </div>
+    <div class="phase-card p4" style="background:rgba(245,158,11,0.04)">
+      <h3 style="color:var(--accent4)">Phase 4 — Launch</h3>
+      <p>Cloud (AWS), CI/CD, Capstone Project, Resume, Mock Interviews, Job Search.</p>
+      <div class="phase-weeks" style="color:var(--accent4)">Week 27–34 · Days 183–240</div>
+    </div>
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" onclick="switchPhase('p1',this)">Phase 1: Foundation</button>
+  <button class="tab" onclick="switchPhase('p2',this)">Phase 2: Backend</button>
+  <button class="tab" onclick="switchPhase('p3',this)">Phase 3: Frontend</button>
+  <button class="tab" onclick="switchPhase('p4',this)">Phase 4: Launch</button>
+  <button class="tab" onclick="switchPhase('interview',this)">Interview Prep</button>
+  <button class="tab" onclick="switchPhase('resume',this)">Resume Guide</button>
+  <button class="tab" onclick="switchPhase('projects',this)">Projects</button>
+</div>
+
+<div class="main" id="main-area">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="content-panel" id="content-panel"></div>
+</div>
+
+<script>
+const phases = {
+  p1: {
+    label:'PHASE 1 · WEEKS 1–8',
+    title:'Foundation & Core Java',
+    color:'#00D4FF',
+    sub:'Master Java fundamentals, OOP principles, Data Structures & Algorithms, Git, and SQL. This phase gives you the confidence that carries through every interview.',
+    weeks:[
+      {
+        num:'W1', title:'Java Basics & Setup', dot:'#00D4FF', progress:100,
+        days:[
+          {label:'DAY 1–2',topic:'Environment Setup',tasks:['Install JDK 17+, IntelliJ IDEA','Hello World, compile & run','JVM vs JDK vs JRE concepts','Variables, data types, type casting']},
+          {label:'DAY 3–4',topic:'Control Flow',tasks:['if/else, switch statements','for, while, do-while loops','break, continue, labels','Pattern printing exercises (10 programs)']},
+          {label:'DAY 5',topic:'Methods & Arrays',tasks:['Method declaration & calling','Pass by value concept','1D & 2D arrays','Array manipulation problems']},
+          {label:'DAY 6–7',topic:'Practice & Review',tasks:['Solve 15 basic problems on LeetCode Easy','Fibonacci, factorial, prime check','Armstrong number, palindrome','Write daily notes in Notion/Obsidian']},
+        ],
+        tip:'Commit to 6–8 hours/day. Set up a GitHub repo "java-journey" today. Every code snippet you write — push it.'
+      },
+      {
+        num:'W2', title:'OOP – Classes & Objects', dot:'#00D4FF', progress:100,
+        days:[
+          {label:'DAY 8–9',topic:'Classes & Constructors',tasks:['Class design, object creation','Default vs parameterized constructors','this keyword, static vs instance','Access modifiers (public/private/protected)']},
+          {label:'DAY 10–11',topic:'Inheritance & Polymorphism',tasks:['extends keyword, super()','Method overriding & @Override','Runtime polymorphism, dynamic dispatch','instanceof operator']},
+          {label:'DAY 12–13',topic:'Abstraction & Interfaces',tasks:['abstract classes vs interfaces','implements keyword, default methods','Functional interfaces preview','Design a mini bank account system']},
+          {label:'DAY 14',topic:'OOP Project Day',tasks:['Build Library Management System (console)','Classes: Book, Member, Library, Transaction','Practice all 4 OOP pillars','Document code with Javadoc']},
+        ],
+        tip:'Draw class diagrams on paper before coding. OOP thinking is the #1 Java interview topic — own it.'
+      },
+      {
+        num:'W3', title:'Collections & Generics', dot:'#00D4FF', progress:100,
+        days:[
+          {label:'DAY 15–16',topic:'List & Set',tasks:['ArrayList vs LinkedList performance','HashSet, LinkedHashSet, TreeSet','Comparable vs Comparator','Sorting with lambda (list.sort())']},
+          {label:'DAY 17–18',topic:'Map & Queue',tasks:['HashMap internals (hashing, buckets)','LinkedHashMap, TreeMap, ConcurrentHashMap','PriorityQueue, ArrayDeque','Solve 10 collection-based problems']},
+          {label:'DAY 19–20',topic:'Generics & Iterators',tasks:['Generic classes & methods','Bounded wildcards (? extends, ? super)','Iterator pattern, for-each','Custom generic Stack implementation']},
+          {label:'DAY 21',topic:'Practice & Revision',tasks:['Collections quiz (15 questions)','Interview: "Why HashMap over Hashtable?"','Write cheat-sheet for interview revision','Push all code to GitHub']},
+        ],
+        tip:'HashMap internals are asked in 80% of Java interviews. Know it cold: hashing, collision, rehashing.'
+      },
+      {
+        num:'W4', title:'Exception Handling & I/O', dot:'#0EA5E9', progress:100,
+        days:[
+          {label:'DAY 22–23',topic:'Exceptions',tasks:['Checked vs unchecked exceptions','try-catch-finally, multi-catch','Custom exception classes','throws vs throw distinction']},
+          {label:'DAY 24–25',topic:'File I/O & NIO',tasks:['FileReader, FileWriter, BufferedReader','Files.readAllLines(), Paths API','Serialization & deserialization','CSV file processing mini-project']},
+          {label:'DAY 26–27',topic:'Java 8+ Features',tasks:['Lambda expressions & method refs','Stream API: filter/map/reduce/collect','Optional class','Date/Time API (LocalDate, LocalDateTime)']},
+          {label:'DAY 28',topic:'Streams Deep Dive',tasks:['Parallel streams & performance','Collectors: groupingBy, partitioningBy','flatMap, peek, distinct, sorted','10 Stream API coding exercises']},
+        ],
+        tip:'Stream API questions are extremely common. Practice chaining operations and explain each step clearly.'
+      },
+      {
+        num:'W5', title:'DSA – Arrays & Strings', dot:'#7C3AED', progress:100,
+        days:[
+          {label:'DAY 29–30',topic:'Array Algorithms',tasks:['Two pointers, sliding window technique','Prefix sum, difference array','Kadane\'s algorithm (max subarray)','Buy/sell stock variations']},
+          {label:'DAY 31–32',topic:'String Problems',tasks:['String vs StringBuilder performance','Anagram, palindrome, substring','KMP pattern matching concept','Solve 12 LeetCode medium strings']},
+          {label:'DAY 33–34',topic:'Searching & Sorting',tasks:['Binary search (all variations)','Merge sort, quick sort (implement both)','Time & space complexity analysis','Big O notation flashcards']},
+          {label:'DAY 35',topic:'DSA Practice',tasks:['5 array problems timed (45 min each)','Explain solutions out loud (mock)','Add complexity notes to each solution','Update GitHub with clean solutions']},
+        ],
+        tip:'LeetCode 1-2 hours daily from Week 5 onwards. Start with Easy, move to Medium by Week 8.'
+      },
+      {
+        num:'W6', title:'DSA – Linked List & Stack', dot:'#7C3AED', progress:100,
+        days:[
+          {label:'DAY 36–37',topic:'Linked Lists',tasks:['Singly & doubly linked list from scratch','Reverse, detect cycle (Floyd\'s)','Merge two sorted lists','Find middle (slow/fast pointers)']},
+          {label:'DAY 38–39',topic:'Stack & Queue',tasks:['Stack implementation (array & linked)','Balanced parentheses, next greater element','Queue using 2 stacks','Monotonic stack pattern']},
+          {label:'DAY 40–41',topic:'Trees (Intro)',tasks:['Binary tree traversals (in/pre/post/level)','BST insert, search, delete','Height, diameter, LCA','Validate BST']},
+          {label:'DAY 42',topic:'Practice Block',tasks:['8 mixed problems (timed)','Write explanations in English first','Peer mock session (find a buddy)','Track progress on notion table']},
+        ],
+        tip:'Data structures are the backbone of every FAANG interview. Implement from scratch before using built-in.'
+      },
+      {
+        num:'W7', title:'SQL & JDBC', dot:'#10B981', progress:100,
+        days:[
+          {label:'DAY 43–44',topic:'SQL Fundamentals',tasks:['CREATE, INSERT, UPDATE, DELETE','SELECT with WHERE, ORDER BY, LIMIT','JOINs (INNER, LEFT, RIGHT, FULL)','GROUP BY, HAVING, aggregate functions']},
+          {label:'DAY 45–46',topic:'Advanced SQL',tasks:['Subqueries, CTEs (WITH clause)','Window functions: ROW_NUMBER, RANK','Indexes, query optimization basics','Normalization (1NF, 2NF, 3NF, BCNF)']},
+          {label:'DAY 47–48',topic:'JDBC',tasks:['JDBC connection lifecycle','PreparedStatement vs Statement','ResultSet processing','Transaction management in JDBC']},
+          {label:'DAY 49',topic:'SQL Practice',tasks:['HackerRank SQL 20 problems','Design e-commerce DB schema','Write complex JOIN query explanations','Document schema with ER diagram']},
+        ],
+        tip:'Design at least 3 database schemas from scratch. Interviewers love candidates who think about schema design.'
+      },
+      {
+        num:'W8', title:'Git, Maven & Review', dot:'#10B981', progress:100,
+        days:[
+          {label:'DAY 50–51',topic:'Git Mastery',tasks:['git init, add, commit, push, pull','Branching strategy (GitFlow)','Merge vs rebase, cherry-pick','Resolving conflicts, .gitignore']},
+          {label:'DAY 52–53',topic:'Maven & Build',tasks:['Maven project structure, pom.xml','Dependencies, plugins, lifecycle','Unit testing with JUnit 5','Mockito basics: mocking dependencies']},
+          {label:'DAY 54–55',topic:'Multithreading Intro',tasks:['Thread lifecycle, Runnable vs Callable','synchronized, volatile keywords','ExecutorService, thread pools','CompletableFuture basics']},
+          {label:'DAY 56',topic:'Phase 1 Review',tasks:['Revise all Java interview Q&A','Record yourself explaining OOP','Push portfolio repo with README','Schedule mock interview with peer']},
+        ],
+        tip:'By now you should solve Easy LeetCode in <20 minutes. If not, spend extra time on arrays and strings.'
+      },
+    ]
+  },
+  p2: {
+    label:'PHASE 2 · WEEKS 9–18',
+    title:'Spring Boot & Backend Mastery',
+    color:'#7C3AED',
+    sub:'Build production-grade REST APIs, microservices, and secure backends. Learn Spring ecosystem thoroughly — the most hired backend skill in Java.',
+    weeks:[
+      {
+        num:'W9', title:'Spring Core & IoC', dot:'#7C3AED', progress:100,
+        days:[
+          {label:'DAY 57–58',topic:'Spring Framework',tasks:['IoC container & Dependency Injection','ApplicationContext, BeanFactory','@Component, @Service, @Repository','@Autowired, @Qualifier, @Primary']},
+          {label:'DAY 59–60',topic:'Spring AOP',tasks:['Aspect-Oriented Programming concepts','@Aspect, @Before, @After, @Around','PointCut expressions','Logging & transaction AOP examples']},
+          {label:'DAY 61–62',topic:'Spring Boot Intro',tasks:['Spring Initializr, project structure','Auto-configuration magic','application.properties / yml','Profiles (dev, prod, test)']},
+          {label:'DAY 63',topic:'First Boot App',tasks:['Build Student CRUD REST API','Test with Postman','Add application logging (SLF4J)','Push to GitHub with README']},
+        ],
+        tip:'Understand the "magic" behind @SpringBootApplication — it\'s 3 annotations in one. Know each.'
+      },
+      {
+        num:'W10', title:'REST APIs & JPA', dot:'#7C3AED', progress:100,
+        days:[
+          {label:'DAY 64–65',topic:'REST API Design',tasks:['HTTP methods, status codes mastery','@RestController, @RequestMapping','@PathVariable, @RequestParam, @RequestBody','ResponseEntity & proper error handling']},
+          {label:'DAY 66–67',topic:'Spring Data JPA',tasks:['Entity, @Id, @Column annotations','CrudRepository vs JpaRepository','JPQL & native queries','@OneToMany, @ManyToMany relationships']},
+          {label:'DAY 68–69',topic:'Hibernate Deep Dive',tasks:['ORM mapping strategies','Lazy vs eager loading (N+1 problem!)','Cascading, orphanRemoval','Hibernate caching (1st, 2nd level)']},
+          {label:'DAY 70',topic:'E-Commerce API',tasks:['Product, Category, Order entities','Full CRUD + search endpoints','Pagination & sorting (Pageable)','Postman collection, document endpoints']},
+        ],
+        tip:'N+1 problem is asked in almost every Spring interview. Understand it, reproduce it, and solve it with JOIN FETCH.'
+      },
+      {
+        num:'W11', title:'Spring Security & JWT', dot:'#7C3AED', progress:100,
+        days:[
+          {label:'DAY 71–72',topic:'Spring Security Basics',tasks:['Authentication vs Authorization','SecurityFilterChain configuration','In-memory vs DB authentication','Password encoding (BCrypt)']},
+          {label:'DAY 73–74',topic:'JWT Authentication',tasks:['JWT structure (header.payload.signature)','JwtUtil, JwtFilter implementation','Stateless auth flow','Refresh token pattern']},
+          {label:'DAY 75–76',topic:'OAuth2 & Roles',tasks:['OAuth2 concepts (Authorization Code flow)','Spring Security OAuth2 client','Role-based access control (@PreAuthorize)','Method-level security']},
+          {label:'DAY 77',topic:'Secure API Project',tasks:['Add JWT auth to E-Commerce API','Login/Register endpoints','Role: ADMIN, USER, SELLER','Test all secured endpoints in Postman']},
+        ],
+        tip:'Draw the JWT auth flow on paper. Interviewers love when you explain token lifecycle without hesitation.'
+      },
+      {
+        num:'W12', title:'Testing & Validation', dot:'#A855F7', progress:100,
+        days:[
+          {label:'DAY 78–79',topic:'Unit Testing',tasks:['JUnit 5 annotations deep dive','@Mock, @InjectMocks, @Spy (Mockito)','Assertions, test lifecycle','Test naming conventions (BDD style)']},
+          {label:'DAY 80–81',topic:'Integration Testing',tasks:['@SpringBootTest, @DataJpaTest','MockMvc for controller testing','H2 in-memory database for tests','TestRestTemplate']},
+          {label:'DAY 82–83',topic:'Validation',tasks:['Bean Validation (Jakarta Validation)','@Valid, @NotNull, @Email, @Size','Custom validators','Global exception handler (@ControllerAdvice)']},
+          {label:'DAY 84',topic:'Test Coverage',tasks:['Add 80%+ test coverage to E-Commerce API','JaCoCo coverage report','Fix all failing tests','Write README with test instructions']},
+        ],
+        tip:'Aim for 80% test coverage minimum on every project. It\'s the first thing senior devs check in code reviews.'
+      },
+      {
+        num:'W13', title:'Microservices Foundations', dot:'#A855F7', progress:100,
+        days:[
+          {label:'DAY 85–86',topic:'Microservices Concepts',tasks:['Monolith vs microservices tradeoffs','Service decomposition strategies','12-factor app principles','API Gateway pattern']},
+          {label:'DAY 87–88',topic:'Spring Cloud',tasks:['Eureka Service Registry','Spring Cloud Gateway (API Gateway)','Feign Client (service-to-service calls)','Config Server (centralized config)']},
+          {label:'DAY 89–90',topic:'Resilience Patterns',tasks:['Circuit Breaker (Resilience4j)','Retry & fallback mechanisms','Bulkhead pattern','Distributed tracing (Micrometer/Zipkin)']},
+          {label:'DAY 91',topic:'Micro Project',tasks:['Split E-Commerce into 3 services','Product-service, Order-service, User-service','Wire via Feign + Eureka','Test inter-service communication']},
+        ],
+        tip:'Build at least one real microservices project. Saying "I understand the concept" isn\'t enough anymore.'
+      },
+      {
+        num:'W14', title:'Messaging – Kafka & RabbitMQ', dot:'#A855F7', progress:100,
+        days:[
+          {label:'DAY 92–93',topic:'Apache Kafka',tasks:['Kafka architecture (broker, topic, partition)','Producer & Consumer with Spring Kafka','Consumer groups, offsets','Kafka vs RabbitMQ — when to use which']},
+          {label:'DAY 94–95',topic:'Event-Driven Design',tasks:['Event sourcing concepts','Saga pattern for distributed transactions','CQRS pattern basics','Outbox pattern for reliability']},
+          {label:'DAY 96–97',topic:'Redis',tasks:['Redis data types (String, List, Hash, Set)','Spring Data Redis','Caching with @Cacheable, @CacheEvict','Session management with Redis']},
+          {label:'DAY 98',topic:'Integration Week',tasks:['Add Kafka to Order-service (order events)','Inventory-service consumes order events','Redis cache for product listings','Document event flow diagram']},
+        ],
+        tip:'Kafka is asked in every senior Java interview. Know partitions, consumer groups, and rebalancing deeply.'
+      },
+      {
+        num:'W15', title:'Docker & Containerization', dot:'#10B981', progress:100,
+        days:[
+          {label:'DAY 99–100',topic:'Docker Fundamentals',tasks:['Docker architecture (daemon, client, registry)','Dockerfile: FROM, RUN, COPY, EXPOSE, CMD','Building & running containers','.dockerignore, multi-stage builds']},
+          {label:'DAY 101–102',topic:'Docker Compose',tasks:['docker-compose.yml structure','Multi-service setup (app + db + redis)','Volumes, networks, environment vars','Health checks']},
+          {label:'DAY 103–104',topic:'Kubernetes Intro',tasks:['K8s architecture (node, pod, service)','kubectl basics (apply, get, describe, logs)','Deployment & ReplicaSet','ConfigMap & Secrets']},
+          {label:'DAY 105',topic:'Containerize Project',tasks:['Dockerize all 3 microservices','docker-compose with Kafka + Redis + Postgres','Push images to Docker Hub','Write deployment README']},
+        ],
+        tip:'Every company uses Docker. Having containerized projects on GitHub is a huge differentiator.'
+      },
+      {
+        num:'W16', title:'Database Deep Dive', dot:'#10B981', progress:100,
+        days:[
+          {label:'DAY 106–107',topic:'PostgreSQL Advanced',tasks:['EXPLAIN ANALYZE for query tuning','Indexes (B-Tree, Hash, GIN, GiST)','Partitioning, materialized views','JSON/JSONB column type']},
+          {label:'DAY 108–109',topic:'MongoDB',tasks:['Document model vs relational','CRUD with Spring Data MongoDB','Aggregation pipeline','When to choose NoSQL']},
+          {label:'DAY 110–111',topic:'DB Design Patterns',tasks:['CQRS with separate read/write DBs','Database per service (microservices)','Flyway/Liquibase migrations','Connection pooling (HikariCP)']},
+          {label:'DAY 112',topic:'DB Optimization Lab',tasks:['Add 1M rows to test DB (script)','Measure query before/after index','Profile with pg_stat_statements','Document findings in README']},
+        ],
+        tip:'DB optimization stories in interviews are gold. "I reduced query time from 3s to 40ms by..." — have one ready.'
+      },
+      {
+        num:'W17', title:'System Design Basics', dot:'#10B981', progress:100,
+        days:[
+          {label:'DAY 113–114',topic:'System Design Fundamentals',tasks:['Scalability: vertical vs horizontal','Load balancers (Round Robin, Least Conn)','CDN, reverse proxy concepts','CAP theorem — understand trade-offs']},
+          {label:'DAY 115–116',topic:'Design Patterns',tasks:['Gang of Four: Singleton, Factory, Builder','Observer, Strategy, Decorator','SOLID principles with Java examples','Anti-patterns to avoid']},
+          {label:'DAY 117–118',topic:'API Best Practices',tasks:['RESTful conventions (versioning, naming)','HATEOAS (concept + light implementation)','API documentation with Swagger/OpenAPI','Rate limiting strategies']},
+          {label:'DAY 119',topic:'Design a System',tasks:['Design URL Shortener (Bitly)','Design Notification System','Whiteboard + write-up','Post on GitHub/LinkedIn']},
+        ],
+        tip:'Practice system design with 45-minute timers. Start with requirements, then high-level, then deep-dive.'
+      },
+      {
+        num:'W18', title:'Phase 2 Project & Review', dot:'#10B981', progress:100,
+        days:[
+          {label:'DAY 120–121',topic:'Backend Project Sprint',tasks:['Finalize full microservices project','Add Swagger docs to all endpoints','Write comprehensive README','Record 5-min demo video']},
+          {label:'DAY 122–123',topic:'Backend Interview Prep',tasks:['Spring Boot 50 Q&A revision','Hibernate/JPA flashcards','Draw JWT flow from memory','Kafka architecture whiteboard']},
+          {label:'DAY 124–125',topic:'Code Review Practice',tasks:['Review peer\'s code (find 5 issues)','Refactor your own old code','SOLID violation hunting','Performance optimization review']},
+          {label:'DAY 126',topic:'Phase 2 Checkpoint',tasks:['Backend mock interview (60 min)','Record yourself answering 10 Q&A','Update GitHub with all projects','Reflect: what to improve']},
+        ],
+        tip:'Your GitHub should now have 3+ backend projects with proper READMEs, Dockerfiles, and test coverage.'
+      },
+    ]
+  },
+  p3: {
+    label:'PHASE 3 · WEEKS 19–26',
+    title:'Frontend – React & JavaScript',
+    color:'#10B981',
+    sub:'Build modern, responsive UIs that connect seamlessly to your Spring Boot APIs. React is the #1 requested frontend skill for Java Full Stack roles.',
+    weeks:[
+      {
+        num:'W19', title:'HTML & CSS Mastery', dot:'#10B981', progress:100,
+        days:[
+          {label:'DAY 127–128',topic:'HTML5 Deep Dive',tasks:['Semantic elements (header, main, article, section)','Forms: input types, validation attributes','Accessibility (ARIA roles, alt text)','Meta tags, SEO basics']},
+          {label:'DAY 129–130',topic:'CSS Foundations',tasks:['Box model, display, positioning','Flexbox (justify, align, gap, wrap)','CSS Grid (template-areas, auto-fill)','Custom properties (CSS variables)']},
+          {label:'DAY 131–132',topic:'Responsive Design',tasks:['Mobile-first approach','Media queries breakpoints','Tailwind CSS introduction','Responsive navbar + card layout project']},
+          {label:'DAY 133',topic:'UI Clone Project',tasks:['Clone a real website (Gmail or Airbnb)','Use only HTML + CSS','Mobile responsive','Push to GitHub Pages']},
+        ],
+        tip:'Deploy your HTML/CSS projects to GitHub Pages. A live URL in your portfolio is 10x better than just code.'
+      },
+      {
+        num:'W20', title:'JavaScript ES6+', dot:'#10B981', progress:100,
+        days:[
+          {label:'DAY 134–135',topic:'JS Fundamentals',tasks:['var vs let vs const, hoisting','Closures, scope chain','Prototypal inheritance','this keyword (all 4 binding rules)']},
+          {label:'DAY 136–137',topic:'Async JavaScript',tasks:['Callbacks → Promises → async/await','Promise.all, Promise.race','Fetch API, error handling','Event loop, call stack, microtasks']},
+          {label:'DAY 138–139',topic:'Modern JS Patterns',tasks:['Destructuring, spread/rest operators','Modules (import/export)','Map, filter, reduce mastery','Optional chaining, nullish coalescing']},
+          {label:'DAY 140',topic:'JS Mini Projects',tasks:['Todo app (DOM manipulation)','Weather app (fetch API + OpenWeather)','Calculator with pure JS','Push all 3 to GitHub Pages']},
+        ],
+        tip:'The event loop question appears in almost every frontend interview. Draw it, explain it, own it.'
+      },
+      {
+        num:'W21', title:'React Fundamentals', dot:'#34D399', progress:100,
+        days:[
+          {label:'DAY 141–142',topic:'React Core',tasks:['Components (function-based)','JSX, rendering, Virtual DOM','Props, prop types, default props','Conditional rendering, lists & keys']},
+          {label:'DAY 143–144',topic:'React Hooks',tasks:['useState, useEffect lifecycle','useCallback, useMemo, useRef','Custom hooks (useFetch, useLocalStorage)','Rules of hooks']},
+          {label:'DAY 145–146',topic:'React Router',tasks:['BrowserRouter, Routes, Route','useNavigate, useParams','Protected routes (auth guard)','Lazy loading with Suspense']},
+          {label:'DAY 147',topic:'React Project 1',tasks:['Job Board App (with filter/search)','Fetch from public API','Responsive with Tailwind','Deploy to Vercel/Netlify']},
+        ],
+        tip:'Build at least 3 React projects before interviews. Portfolio > certificates every single time.'
+      },
+      {
+        num:'W22', title:'State Management & Forms', dot:'#34D399', progress:100,
+        days:[
+          {label:'DAY 148–149',topic:'Redux Toolkit',tasks:['Store, slice, reducer, action','useSelector, useDispatch','RTK Query for API calls','Redux DevTools setup']},
+          {label:'DAY 150–151',topic:'Context API',tasks:['createContext, Provider, useContext','When to use Context vs Redux','Theme & auth context examples','Performance with context']},
+          {label:'DAY 152–153',topic:'Form Handling',tasks:['React Hook Form library','Validation with Zod/Yup','Controlled vs uncontrolled inputs','File upload handling']},
+          {label:'DAY 154',topic:'Full Frontend App',tasks:['E-Commerce frontend (connect to Spring API)','Cart with Redux Toolkit','JWT auth flow (login → store token)','Protected pages, loading states']},
+        ],
+        tip:'RTK Query eliminates 80% of boilerplate. Learn it deeply — it\'s the modern standard for API state.'
+      },
+      {
+        num:'W23', title:'React Advanced Patterns', dot:'#34D399', progress:100,
+        days:[
+          {label:'DAY 155–156',topic:'Performance Optimization',tasks:['React.memo, useMemo, useCallback','Code splitting with dynamic import()','React Profiler, rendering analysis','Virtualization with react-window']},
+          {label:'DAY 157–158',topic:'Testing React',tasks:['React Testing Library (RTL)','render, screen, userEvent','Testing components & hooks','Mock API calls with MSW']},
+          {label:'DAY 159–160',topic:'TypeScript with React',tasks:['TypeScript types vs interfaces','Generics in React components','Typed props, state, API responses','Convert JS project to TypeScript']},
+          {label:'DAY 161',topic:'Component Library',tasks:['Build reusable UI component library','Button, Input, Modal, Table components','Storybook documentation','Publish as npm package (optional)']},
+        ],
+        tip:'TypeScript is now expected in most full-stack roles. Even basic TypeScript knowledge doubles your value.'
+      },
+      {
+        num:'W24', title:'Frontend–Backend Integration', dot:'#34D399', progress:100,
+        days:[
+          {label:'DAY 162–163',topic:'API Integration',tasks:['Axios interceptors (add JWT header)','Error handling, retry logic','Loading skeletons & error boundaries','Environment variables (.env)']},
+          {label:'DAY 164–165',topic:'Real-time Features',tasks:['WebSocket with SockJS + STOMP','React integration with real-time chat','SSE (Server-Sent Events) basics','Live notification system']},
+          {label:'DAY 166–167',topic:'Full Stack Project',tasks:['Connect React frontend to Spring Boot','Full auth flow end-to-end','WebSocket chat feature','Docker Compose: React + Spring + Postgres']},
+          {label:'DAY 168',topic:'Deploy Full Stack',tasks:['Frontend: Vercel or Netlify','Backend: Railway or Render','Database: Supabase or Clever Cloud','Update all GitHub READMEs with live URLs']},
+        ],
+        tip:'Having a LIVE full-stack app URL in your resume is worth more than 5 additional listed technologies.'
+      },
+      {
+        num:'W25', title:'UI/UX & Accessibility', dot:'#059669', progress:100,
+        days:[
+          {label:'DAY 169–170',topic:'UX Principles',tasks:['Usability heuristics (Nielsen\'s 10)','Color theory, typography basics','Design systems (Material UI, Chakra UI)','Figma basics for dev handoff']},
+          {label:'DAY 171–172',topic:'Accessibility (a11y)',tasks:['WCAG 2.1 guidelines overview','ARIA labels, roles, live regions','Keyboard navigation testing','Screen reader testing (NVDA/VoiceOver)']},
+          {label:'DAY 173–174',topic:'Performance Web',tasks:['Core Web Vitals (LCP, FID, CLS)','Lighthouse audit & optimization','Image optimization, lazy loading','Bundle analysis (webpack-bundle-analyzer)']},
+          {label:'DAY 175',topic:'Audit Your Projects',tasks:['Lighthouse score 90+ on all projects','Fix accessibility violations','Optimize bundle size','Add loading & error states everywhere']},
+        ],
+        tip:'A Lighthouse score above 90 on your portfolio project is a great talking point. Take a screenshot for LinkedIn.'
+      },
+      {
+        num:'W26', title:'Phase 3 Project & Review', dot:'#059669', progress:100,
+        days:[
+          {label:'DAY 176–177',topic:'Final Frontend Polish',tasks:['Polish E-Commerce full-stack app','Dark mode toggle','Skeleton loading states','Smooth page transitions']},
+          {label:'DAY 178–179',topic:'Frontend Interviews',tasks:['50 React/JS Q&A revision','Live coding: build component in 30 min','CSS layout challenges (Flexbox game)','Explain Virtual DOM clearly']},
+          {label:'DAY 180–181',topic:'Portfolio Site',tasks:['Build personal portfolio (React)','Project showcase section','Blog/notes section (optional)','Deploy to custom domain']},
+          {label:'DAY 182',topic:'Phase 3 Wrap-up',tasks:['GitHub Profile README polish','Star your best 3 projects','Connect all live URLs in portfolio','Frontend mock interview (60 min)']},
+        ],
+        tip:'Your portfolio should load in under 2 seconds. Recruiters bounce in 5 seconds — make every second count.'
+      },
+    ]
+  },
+  p4: {
+    label:'PHASE 4 · WEEKS 27–34',
+    title:'Cloud, Deployment & Career Launch',
+    color:'#F59E0B',
+    sub:'Deploy to AWS, set up CI/CD pipelines, build your capstone project, write a killer resume, and land your first Java Full Stack role.',
+    weeks:[
+      {
+        num:'W27', title:'AWS Fundamentals', dot:'#F59E0B', progress:100,
+        days:[
+          {label:'DAY 183–184',topic:'AWS Core Services',tasks:['IAM (users, roles, policies)','EC2 (launch, SSH, security groups)','S3 (buckets, policies, presigned URLs)','RDS (PostgreSQL on cloud)']},
+          {label:'DAY 185–186',topic:'AWS Deployment',tasks:['Deploy Spring Boot on EC2','Set up RDS, connect from app','CloudFront for React static site','Route53 for custom domain']},
+          {label:'DAY 187–188',topic:'AWS Advanced',tasks:['ECS + ECR (Docker on AWS)','Lambda basics (serverless concept)','SQS/SNS (cloud messaging)','CloudWatch logging & alarms']},
+          {label:'DAY 189',topic:'Deploy Your App on AWS',tasks:['Full stack app on AWS','Spring Boot (EC2 or ECS)','React (S3 + CloudFront)','RDS + domain setup']},
+        ],
+        tip:'AWS Certified Cloud Practitioner (CCP) exam prep fits naturally here — 2 hours extra/day for 2 weeks.'
+      },
+      {
+        num:'W28', title:'CI/CD Pipelines', dot:'#F59E0B', progress:100,
+        days:[
+          {label:'DAY 190–191',topic:'GitHub Actions',tasks:['Workflow YAML syntax','Build + test on push (CI)','Deploy to AWS/Render on merge (CD)','Secrets management in GitHub']},
+          {label:'DAY 192–193',topic:'Jenkins (Optional)',tasks:['Jenkins pipeline (Jenkinsfile)','Build triggers, artifacts','Jenkins + Docker integration','Blue-Green deployment concept']},
+          {label:'DAY 194–195',topic:'Infrastructure as Code',tasks:['Terraform basics (HCL syntax)','Provision EC2 + RDS with Terraform','State management','Destroy & recreate safely']},
+          {label:'DAY 196',topic:'Full CI/CD Pipeline',tasks:['Code push → test → build → Docker → deploy','GitHub Actions workflow file','Zero-downtime deployment','Add CI badge to GitHub README']},
+        ],
+        tip:'Having a CI/CD pipeline on your project README immediately signals senior-level thinking to hiring managers.'
+      },
+      {
+        num:'W29', title:'Capstone Project Sprint', dot:'#FBBF24', progress:100,
+        days:[
+          {label:'DAY 197–198',topic:'Project Planning',tasks:['Define: Real Estate Platform OR Hospital Mgmt OR Food Delivery','Create GitHub repo, project board','Design DB schema, API contracts','Figma wireframes (even simple ones)']},
+          {label:'DAY 199–201',topic:'Backend Development',tasks:['Build all microservices (3–4 services)','JWT auth, role-based access','Kafka event streaming','Full test coverage (80%+)']},
+          {label:'DAY 202–204',topic:'Frontend Development',tasks:['React + TypeScript frontend','Redux Toolkit state management','Responsive, accessible UI','Connect all APIs with error handling']},
+          {label:'DAY 205',topic:'Deploy & Document',tasks:['Full deployment on AWS','GitHub Actions CI/CD','Write comprehensive README','Record 10-min demo video']},
+        ],
+        tip:'Your capstone is the centerpiece of every interview. Know it inside out — architecture, decisions, challenges, solutions.'
+      },
+      {
+        num:'W30', title:'Resume & LinkedIn', dot:'#FBBF24', progress:100,
+        days:[
+          {label:'DAY 206–207',topic:'Resume Writing',tasks:['ATS-optimized format (1 page)','Action verb + metric formula','Quantify everything ("reduced latency by 60%")','Tech stack listed precisely']},
+          {label:'DAY 208–209',topic:'LinkedIn Optimization',tasks:['Headline: "Java Full Stack Developer | Spring Boot | React"','About section (5-7 lines, keyword-rich)','Featured section (projects + GitHub)','Connect with 50+ developers daily']},
+          {label:'DAY 210–211',topic:'GitHub Polish',tasks:['Profile README (skills, projects, stats)','Pin 6 best repositories','All READMEs: overview, tech, setup, live URL','Contribution graph (commit every day)']},
+          {label:'DAY 212',topic:'Application Strategy',tasks:['Target 20 companies (FAANG, startups, service)','Customize resume per job description','Track in Notion/spreadsheet','Ask for referrals (LinkedIn outreach)']},
+        ],
+        tip:'50% of rejections are ATS rejections before human eyes see your resume. Mirror keywords from job descriptions exactly.'
+      },
+      {
+        num:'W31', title:'DSA Interview Blitz', dot:'#EF4444', progress:100,
+        days:[
+          {label:'DAY 213–214',topic:'Graphs',tasks:['BFS, DFS (implement both)','Topological sort','Shortest path (Dijkstra\'s)','Number of islands, clone graph']},
+          {label:'DAY 215–216',topic:'Dynamic Programming',tasks:['Memoization vs tabulation','Knapsack, coin change, LCS','DP on strings, trees','Solve 15 DP problems timed']},
+          {label:'DAY 217–218',topic:'Greedy & Backtracking',tasks:['Greedy interval problems','N-Queens, Sudoku solver','Permutations, subsets','Letter combinations']},
+          {label:'DAY 219',topic:'Mock Coding Session',tasks:['2 hours timed: 3 medium problems','Explain approach before coding','Optimize solution after working one','Record yourself for self-review']},
+        ],
+        tip:'Target 200+ LeetCode problems by week 31. Quality explanations > quantity. Always explain time & space complexity.'
+      },
+      {
+        num:'W32', title:'Behavioral & HR Round', dot:'#EF4444', progress:100,
+        days:[
+          {label:'DAY 220–221',topic:'STAR Method Mastery',tasks:['Situation-Task-Action-Result framework','Prepare 15 STAR stories','Conflict resolution, leadership, failure stories','Write them out first, then memorize']},
+          {label:'DAY 222–223',topic:'Core HR Questions',tasks:['"Tell me about yourself" (60-second pitch)','Why this company? (research properly!)','Salary negotiation strategy','5-year goal alignment with role']},
+          {label:'DAY 224–225',topic:'Technical Communication',tasks:['Explain microservices to non-tech manager','Walk through your project architecture','Handle "I don\'t know" gracefully','Ask 5 smart questions for every interview']},
+          {label:'DAY 226',topic:'Full Mock Interview',tasks:['60-min full mock (coding + technical + HR)','Record on Zoom, review afterwards','Score yourself: communication, problem-solving','Get feedback from mentor/peer']},
+        ],
+        tip:'"Tell me about yourself" is the most important question. Nail it: background → skills → projects → why this role.'
+      },
+      {
+        num:'W33', title:'System Design Mastery', dot:'#EF4444', progress:100,
+        days:[
+          {label:'DAY 227–228',topic:'Design Large Systems',tasks:['Design YouTube/Netflix (video platform)','Design Twitter/Instagram (social media)','Design Uber/Swiggy (location + real-time)','Document each: 2-page write-up']},
+          {label:'DAY 229–230',topic:'Deep Components',tasks:['Database sharding strategies','Message queue design (Kafka internals)','Cache invalidation strategies','Rate limiting algorithms (token bucket)']},
+          {label:'DAY 231–232',topic:'Practice Sessions',tasks:['45-min timed system design × 4 problems','Draw diagrams cleanly on excalidraw.com','Explain trade-offs for every decision','Peer review each other\'s designs']},
+          {label:'DAY 233',topic:'SD Mock Interview',tasks:['Full 45-min system design mock','"Design a Notification System"','Interviewer role-play with peer','Structured feedback session']},
+        ],
+        tip:'In system design interviews, ask clarifying questions for the first 5 minutes. Show structured thinking before drawing.'
+      },
+      {
+        num:'W34', title:'Launch Week 🚀', dot:'#10B981', progress:100,
+        days:[
+          {label:'DAY 234–235',topic:'Application Blitz',tasks:['Apply to 10 companies (quality apps)','Customize resume for each JD','Send LinkedIn connection + note to engineers','Follow up on past applications']},
+          {label:'DAY 236–237',topic:'Final Review',tasks:['Revise entire Java + Spring + React in 2 days','1-page cheat sheet per technology','Flashcard revision (Anki)','Full stack diagram from memory']},
+          {label:'DAY 238–239',topic:'Interview Gauntlet',tasks:['3 mock interviews in 2 days','Mixed: coding + system design + HR','Video record each session','Track: what you nailed, what needs work']},
+          {label:'DAY 240',topic:'YOU\'RE READY 🎉',tasks:['Portfolio: live, polished, fast','GitHub: green, projects pinned','Resume: ATS-optimized, quantified','Mindset: curious, confident, keep growing']},
+        ],
+        tip:'Day 240 is not the end — it\'s the beginning. Keep learning. Keep building. The best developers never stop.'
+      },
+    ]
+  },
+  interview: {
+    label:'INTERVIEW PREP GUIDE',
+    title:'Complete Interview Preparation',
+    color:'#EF4444',
+    sub:'Java, Spring Boot, React, DSA, System Design, HR — every round covered with topics, strategies, and daily practice schedule.',
+    weeks:[
+      {
+        num:'★1', title:'Java Core Q&A (50 Must-Know)', dot:'#EF4444', progress:100,
+        days:[
+          {label:'JAVA BASICS',topic:'JVM & Memory',tasks:['JVM internals: stack, heap, metaspace','Garbage collection (G1, ZGC)','String pool & immutability','== vs .equals() vs hashCode contract']},
+          {label:'OOP DEEP',topic:'Principles & Design',tasks:['SOLID principles with Java code examples','Abstract class vs interface (Java 8+)','Covariant return type, method hiding','Composition over inheritance — when & why']},
+          {label:'COLLECTIONS',topic:'Internals & Trade-offs',tasks:['HashMap: hashing, collision, load factor, rehash','ConcurrentHashMap vs Collections.synchronizedMap','TreeMap vs LinkedHashMap order guarantees','PriorityQueue and heap implementation']},
+          {label:'CONCURRENCY',topic:'Threading & Sync',tasks:['Thread lifecycle (NEW → RUNNABLE → BLOCKED → DEAD)','synchronized, volatile, Lock interface','Deadlock conditions (and how to avoid)','ForkJoinPool, CompletableFuture chaining']},
+        ],
+        tip:'Write each answer in 2 minutes on paper first, then practice speaking it in 60 seconds. Clarity wins.'
+      },
+      {
+        num:'★2', title:'Spring Boot Deep Q&A', dot:'#7C3AED', progress:100,
+        days:[
+          {label:'SPRING CORE',topic:'IoC & DI',tasks:['Spring bean lifecycle (@PostConstruct, @PreDestroy)','@Bean vs @Component vs @Service difference','Circular dependency — how to resolve it','Scope: Singleton vs Prototype vs Request vs Session']},
+          {label:'REST & WEB',topic:'API Layer',tasks:['Difference: @Controller vs @RestController','How @Transactional propagation works (7 types)','CORS configuration in Spring Boot','Spring Boot auto-configuration internals']},
+          {label:'SECURITY',topic:'Auth & Authorization',tasks:['Spring Security filter chain order','JWT token validation flow step-by-step','OAuth2 grant types (which to use when)','Method security: @PreAuthorize vs @Secured']},
+          {label:'JPA & PERF',topic:'Persistence Layer',tasks:['N+1 problem — reproduce it, then fix it','EntityManager vs Spring Data JPA repo','First-level cache vs second-level cache','JPQL vs Criteria API vs native SQL']},
+        ],
+        tip:'Spring interview answers should include "in my project I used..." — connect every concept to real experience.'
+      },
+      {
+        num:'★3', title:'DSA Strategy & Schedule', dot:'#F59E0B', progress:100,
+        days:[
+          {label:'DAILY TARGET',topic:'LeetCode Schedule',tasks:['Mon/Tue: Arrays & Strings (sliding window, two pointer)','Wed/Thu: Trees & Graphs (BFS, DFS)','Fri: Dynamic Programming (1 problem, full analysis)','Sat: Mock test (3 problems, 90 min timed)']},
+          {label:'PATTERNS',topic:'Must-Know Patterns',tasks:['Two pointers: pair sum, Dutch National Flag','Sliding window: max subarray, longest substring','Fast/slow pointers: cycle detection','BFS level order: binary tree, shortest path']},
+          {label:'TIME TARGETS',topic:'Speed Benchmarks',tasks:['Easy: solve in 10–15 minutes','Medium: solve in 25–35 minutes','Hard: understand and partially solve in 45 min','Always explain: "My approach is..." before coding']},
+          {label:'RESOURCES',topic:'Best Platforms',tasks:['LeetCode: 200+ problems (Easy 40%, Medium 50%, Hard 10%)','NeetCode.io: curated 150 problems with video solutions','AlgoExpert: for structured learning','Pramp: free mock coding interviews']},
+        ],
+        tip:'After solving a problem, always ask: can I solve it with better space? Can I solve it with O(1) extra space?'
+      },
+      {
+        num:'★4', title:'System Design Checklist', dot:'#10B981', progress:100,
+        days:[
+          {label:'FRAMEWORK',topic:'45-Min SD Template',tasks:['0–5 min: Clarify requirements & constraints','5–15 min: High-level design (boxes & arrows)','15–30 min: Deep dive 2 key components','30–45 min: Address non-functional requirements + Q&A']},
+          {label:'COMPONENTS',topic:'Know These Cold',tasks:['Load balancer (L4 vs L7, algorithms)','Database: SQL vs NoSQL decision criteria','Caching: where to cache, eviction (LRU, LFU)','Message queue: sync vs async, retry, DLQ']},
+          {label:'PRACTICE',topic:'Top 10 SD Problems',tasks:['1. URL Shortener  2. Instagram/Twitter feed','3. Uber/Swiggy real-time  4. YouTube/Netflix streaming','5. WhatsApp/Slack messaging  6. Google Drive','7. Notification System  8. Search Autocomplete','9. Rate Limiter  10. E-commerce checkout']},
+          {label:'METRICS',topic:'Always Mention',tasks:['Latency targets (P50, P95, P99)','Throughput (requests/sec)','Availability (99.9% = 8.7hrs downtime/year)','Data storage estimates (back-of-envelope)']},
+        ],
+        tip:'Use excalidraw.com to practice drawing system diagrams. Speed of drawing matters in live interviews.'
+      },
+    ]
+  },
+  resume: {
+    label:'RESUME & LINKEDIN GUIDE',
+    title:'Resume That Gets Interviews',
+    color:'#00D4FF',
+    sub:'ATS-optimized, recruiter-tested resume and LinkedIn strategy for Java Full Stack roles. Every section optimized for maximum callback rate.',
+    weeks:[
+      {
+        num:'R1', title:'Resume Structure (1 Page)', dot:'#00D4FF', progress:100,
+        days:[
+          {label:'HEADER',topic:'Contact & Links',tasks:['Full Name (large, prominent)','Email | Phone | LinkedIn URL (custom) | GitHub | Portfolio','City, State (no full address needed)','One-line title: "Java Full Stack Developer"']},
+          {label:'SKILLS',topic:'Technical Skills Section',tasks:['Languages: Java 17, JavaScript, TypeScript, SQL','Frameworks: Spring Boot, Spring Security, React, Redux','Tools: Docker, Kubernetes, Jenkins, Git, Maven','Cloud: AWS (EC2, S3, RDS, ECS), GCP basics','Databases: PostgreSQL, MySQL, MongoDB, Redis']},
+          {label:'EXPERIENCE',topic:'Impact-Based Bullets',tasks:['"Developed RESTful APIs serving 10K+ daily requests"','"Reduced API response time by 45% via Redis caching"','"Migrated monolith to 5 microservices, improving deploy frequency 3x"','"Achieved 85% test coverage, reducing production bugs by 60%"']},
+          {label:'PROJECTS',topic:'What to Include',tasks:['Name + live URL + GitHub link','Tech stack (be specific: Spring Boot 3.2, React 18, AWS ECS)','3 bullet points: what you built, scale, impact','Capstone project must be #1 with most detail']},
+        ],
+        tip:'Use this exact format: "[Action Verb] + [What you built] + [Result/Metric]". Every bullet must follow this pattern.'
+      },
+      {
+        num:'R2', title:'LinkedIn Optimization', dot:'#00D4FF', progress:100,
+        days:[
+          {label:'HEADLINE',topic:'Keyword-Rich Title',tasks:['"Java Full Stack Developer | Spring Boot | React | AWS | Open to Work"','Include your top 4–5 skills in the headline','Use | separators (renders well in search)','Update based on target job descriptions']},
+          {label:'ABOUT',topic:'Story Section (5–7 lines)',tasks:['Hook: passion for building scalable systems','Middle: what you\'ve built and technologies used','End: what you\'re looking for right now','Include keywords: microservices, REST, cloud-native, agile']},
+          {label:'NETWORKING',topic:'Daily Actions',tasks:['Connect with 10 Java/Full Stack devs daily','Comment meaningfully on 3 posts/day','Post project updates weekly (get 10x visibility)','DM engineers at target companies (personalized!)']},
+          {label:'REFERRALS',topic:'Referral Strategy',tasks:['Find alumni from your target companies','Ask for 20-minute call, not direct referral','Build relationship first, ask later','Internal referrals = 5–10x higher interview rate']},
+        ],
+        tip:'LinkedIn search visibility is driven by keywords. Use every keyword from your target job descriptions in your profile.'
+      },
+      {
+        num:'R3', title:'GitHub & Portfolio', dot:'#00D4FF', progress:100,
+        days:[
+          {label:'GITHUB PROFILE',topic:'README & Activity',tasks:['Profile README: photo, tagline, skills, projects, stats','Pin 6 repositories (best 3 projects + 3 practice)','Consistent commit history (green squares matter)','Star other projects in your tech stack']},
+          {label:'PROJECT READMEs',topic:'Must Include',tasks:['Project title + one-liner description','Tech stack with version numbers','Architecture diagram (even simple one)','Setup instructions (npm install, mvn spring-boot:run)','Live demo URL + screenshots']},
+          {label:'PORTFOLIO SITE',topic:'Built with React',tasks:['Hero: name, title, CTA (Download CV / View Projects)','Projects section: 3–4 with screenshots & live links','Skills section: categorized, visual','Contact form or mailto link']},
+          {label:'ONLINE PRESENCE',topic:'Additional Platforms',tasks:['Dev.to: write 1 technical article/month','HackerRank: 5-star Java badge','LeetCode profile: public solutions','Hashnode or Medium: share learnings']},
+        ],
+        tip:'Your GitHub profile is your second resume. Recruiters and engineers check it before the interview starts.'
+      },
+      {
+        num:'R4', title:'Job Search Strategy', dot:'#0EA5E9', progress:100,
+        days:[
+          {label:'JOB PORTALS',topic:'Where to Apply',tasks:['LinkedIn Jobs (easy apply + direct apply)','Naukri.com (India-specific, very active)','Glassdoor (company culture research)','AngelList/Wellfound (startups, equity)','Company career pages directly']},
+          {label:'TARGETING',topic:'Company Tiers',tasks:['Tier 1: FAANG, Unicorns (10% of applications)','Tier 2: Mid-size product companies (40%)','Tier 3: Consulting/service companies (30%)','Tier 4: Startups (20% — faster growth, equity)']},
+          {label:'PROCESS',topic:'Application System',tasks:['Apply to 8–10 roles daily for 4 weeks','Track in spreadsheet: company, role, date, status','Follow up after 1 week (email/LinkedIn)','Ask for feedback after rejections']},
+          {label:'NEGOTIATION',topic:'Salary Strategy',tasks:['Research: Glassdoor, Levels.fyi, LinkedIn Salary','Never reveal expected salary first','Counter every offer by 15–20%','Consider: base, bonus, equity, learning opportunity']},
+        ],
+        tip:'Apply volume in the first 2 weeks — 10/day. Quality improves with practice. Every rejection is calibration data.'
+      },
+    ]
+  },
+  projects: {
+    label:'PROJECT PORTFOLIO',
+    title:'12 Projects to Build',
+    color:'#10B981',
+    sub:'From beginner to capstone — each project adds a specific skill to your portfolio. Build them in order, deploy every one, and link them everywhere.',
+    weeks:[
+      {
+        num:'P1', title:'Foundation Projects (Phase 1)', dot:'#10B981', progress:100,
+        days:[
+          {label:'PROJECT 1',topic:'Library Management System',tasks:['Pure Java, OOP-heavy, console app','Classes: Book, Member, Library, Transaction','File I/O for persistence','Tests with JUnit 5 (learn TDD early)']},
+          {label:'PROJECT 2',topic:'Student Grade Tracker',tasks:['Collections (HashMap<String, List<Double>>)','Stream API for average, highest, lowest','CSV export feature','Exception handling for bad input']},
+          {label:'PROJECT 3',topic:'DSA Solutions Repo',tasks:['100+ LeetCode solutions organized by topic','Each with: approach, time complexity, space complexity','README with problem index','Clean, documented Java code']},
+          {label:'GITHUB',topic:'Portfolio Setup',tasks:['Create GitHub organization "java-fullstack-[name]"','Each project: proper README with setup steps','Add GitHub Actions for CI (run tests on push)','Create profile README with project links']},
+        ],
+        tip:'Phase 1 projects prove you can code clean Java. Interviewers look for code quality, naming, and documentation.'
+      },
+      {
+        num:'P2', title:'Backend Projects (Phase 2)', dot:'#7C3AED', progress:100,
+        days:[
+          {label:'PROJECT 4',topic:'Student Management REST API',tasks:['Spring Boot 3 + PostgreSQL + JPA','Full CRUD with pagination & sorting','Bean validation + global exception handler','Swagger/OpenAPI documentation','Dockerized + CI/CD with GitHub Actions']},
+          {label:'PROJECT 5',topic:'E-Commerce Platform (Backend)',tasks:['Product, Order, User, Cart, Review services','JWT auth + role-based access (Admin/User)','Stripe/Razorpay payment integration (test mode)','Redis caching for product listings','Kafka: order-placed → inventory-reserved events']},
+          {label:'PROJECT 6',topic:'Microservices Architecture',tasks:['3 services: User-service, Product-service, Order-service','Eureka discovery + Spring Cloud Gateway','Feign client inter-service communication','Docker Compose deployment','Circuit breaker with Resilience4j']},
+          {label:'PROJECT 7',topic:'Real-time Chat Application',tasks:['Spring Boot WebSocket (SockJS + STOMP)','Chat rooms, private messaging','MongoDB for message storage','Online/offline user tracking','Deploy on Railway + WebSocket client']},
+        ],
+        tip:'Project 5 (E-Commerce) is your flagship backend project. Keep adding to it throughout the program. Make it production-grade.'
+      },
+      {
+        num:'P3', title:'Frontend & Full-Stack Projects', dot:'#34D399', progress:100,
+        days:[
+          {label:'PROJECT 8',topic:'Job Board Frontend',tasks:['React 18 + TypeScript + Tailwind CSS','RTK Query for API data fetching','Filter by category, location, salary','Pagination, loading states, error handling','Deploy to Vercel']},
+          {label:'PROJECT 9',topic:'E-Commerce Full Stack',tasks:['React frontend + Spring Boot backend','Redux cart management','JWT auth: login/register/profile','Admin dashboard (add/edit/delete products)','Docker Compose: frontend + backend + postgres + redis']},
+          {label:'PROJECT 10',topic:'Social Media Dashboard',tasks:['React + TypeScript frontend','Real-time feeds (WebSocket)','Image upload (S3 integration)','Post, like, comment, follow system','Infinite scroll with Intersection Observer']},
+          {label:'PROJECT 11',topic:'Personal Portfolio',tasks:['React + Tailwind, dark mode toggle','Project showcase, skills, about, contact','Blog section (optional but impressive)','PWA support, Lighthouse score 95+','Custom domain (Namecheap ~₹700/year)']},
+        ],
+        tip:'Project 9 is your full-stack centerpiece. Every interviewer will ask about it. Know architecture, decisions, and trade-offs.'
+      },
+      {
+        num:'P4', title:'Capstone Project (Phase 4)', dot:'#F59E0B', progress:100,
+        days:[
+          {label:'CHOOSE ONE',topic:'Capstone Options',tasks:['Option A: Food Delivery Platform (Swiggy/Zomato clone)','Option B: Real Estate Platform (99acres clone)','Option C: Hospital Management System','Option D: EdTech Platform (Udemy clone)']},
+          {label:'TECH STACK',topic:'Full Production Stack',tasks:['Backend: Spring Boot microservices (4–5 services)','Frontend: React 18 + TypeScript + Redux Toolkit','Database: PostgreSQL + MongoDB + Redis','Messaging: Apache Kafka','Infrastructure: Docker + AWS (EC2/ECS + RDS + S3)','CI/CD: GitHub Actions']},
+          {label:'FEATURES',topic:'Must-Have Features',tasks:['JWT auth + OAuth2 (Google sign-in)','Real-time features (WebSocket/SSE)','Payment integration (Razorpay/Stripe test)','Admin dashboard with analytics','Email notifications (JavaMailSender + Thymeleaf)']},
+          {label:'PRESENTATION',topic:'Showcase It Properly',tasks:['10-minute walkthrough video (Loom)','Architecture diagram (Lucidchart/Excalidraw)','README with architecture, API docs, setup','Live deployment on AWS with custom domain','Present in every interview: "Let me show you my capstone..."']},
+        ],
+        tip:'Your capstone should solve a real problem. Spend 3 extra weeks on it compared to other projects. It\'s the crown jewel.'
+      },
+    ]
+  }
+};
+
+let currentPhase='p1';
+let currentWeek=0;
+
+function switchPhase(phase,btn){
+  currentPhase=phase;
+  currentWeek=0;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderSidebar();
+  renderContent();
+}
+
+function renderSidebar(){
+  const p=phases[currentPhase];
+  const sb=document.getElementById('sidebar');
+  sb.innerHTML='';
+  p.weeks.forEach((w,i)=>{
+    const div=document.createElement('div');
+    div.className='week-item'+(i===currentWeek?' active':'');
+    div.innerHTML=`<span class="week-num">${w.num}</span><span class="week-title">${w.title}</span><span class="week-dot" style="background:${w.dot}"></span>`;
+    div.onclick=()=>{currentWeek=i;renderSidebar();renderContent();};
+    sb.appendChild(div);
+  });
+}
+
+function renderContent(){
+  const p=phases[currentPhase];
+  const w=p.weeks[currentWeek];
+  const panel=document.getElementById('content-panel');
+  panel.innerHTML=`
+    <div class="phase-header">
+      <span class="phase-tag" style="color:${p.color}">${p.label}</span>
+      <div class="phase-title">${w.title}</div>
+      <div class="phase-sub" style="font-size:.82rem;color:var(--soft);margin-top:.3rem">${p.sub}</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${w.progress}%"></div></div>
+    </div>
+    <div class="day-grid">
+      ${w.days.map(d=>`
+        <div class="day-card">
+          <div class="day-label">${d.label}</div>
+          <div class="day-topic" style="color:${p.color}">${d.topic}</div>
+          <ul class="day-tasks">${d.tasks.map(t=>`<li>${t}</li>`).join('')}</ul>
+        </div>
+      `).join('')}
+    </div>
+    <div class="section-divider"></div>
+    <div class="tip-box">
+      <span class="tip-label">PRO TIP FOR THIS WEEK</span>
+      <div class="tip-text">${w.tip}</div>
+    </div>
+  `;
+}
+
+renderSidebar();
+renderContent();
+</script>

@@ -1,0 +1,3242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frontend Developer Handbook — Complete Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #16161f;
+  --card: #1a1a26;
+  --card2: #20202e;
+  --border: #2a2a3e;
+  --accent: #7c6af7;
+  --accent2: #a78bfa;
+  --accent3: #06d6a0;
+  --accent4: #f59e0b;
+  --accent5: #ef4444;
+  --accent6: #3b82f6;
+  --text: #e8e8f0;
+  --text2: #a0a0b8;
+  --text3: #606078;
+  --html: #e34c26;
+  --css: #264de4;
+  --js: #f7df1e;
+  --react: #61dafb;
+  --git: #f05032;
+  --deploy: #06d6a0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── SIDEBAR ── */
+#sidebar {
+  position: fixed;
+  left: 0; top: 0;
+  width: 260px; height: 100vh;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+#sidebar::-webkit-scrollbar { width: 4px; }
+#sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.sidebar-logo {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-logo h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--accent2);
+  letter-spacing: 0.5px;
+}
+.sidebar-logo p { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+.nav-section { padding: 8px 0; }
+.nav-section-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 6px 20px 4px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 13px;
+  color: var(--text2);
+  border-left: 2px solid transparent;
+  text-decoration: none;
+}
+.nav-item:hover { color: var(--text); background: var(--bg3); }
+.nav-item.active { color: var(--accent2); background: rgba(124,106,247,0.08); border-left-color: var(--accent2); }
+.nav-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+
+/* ── MAIN ── */
+#main {
+  margin-left: 260px;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.page-header {
+  background: linear-gradient(135deg, #0f0f1a 0%, #1a1030 50%, #0f1a1a 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 40px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(124,106,247,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(124,106,247,0.1);
+  border: 1px solid rgba(124,106,247,0.3);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 11px;
+  color: var(--accent2);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+}
+.page-header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #fff 0%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.page-header p { color: var(--text2); font-size: 15px; max-width: 600px; }
+
+.tech-pills {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px;
+}
+.tech-pill {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── CONTENT ── */
+.content { padding: 36px 48px; }
+
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── SECTION HEADER ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.section-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.section-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+.section-header p { font-size: 13px; color: var(--text2); margin-top: 2px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 18px;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: rgba(124,106,247,0.4); }
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+/* ── CODE BLOCKS ── */
+pre {
+  background: #0d0d14;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  margin: 10px 0;
+}
+code { font-family: 'JetBrains Mono', monospace; }
+.inline-code {
+  background: rgba(124,106,247,0.1);
+  border: 1px solid rgba(124,106,247,0.2);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 12px;
+  color: var(--accent2);
+}
+.kw { color: #c792ea; }
+.str { color: #c3e88d; }
+.fn { color: #82aaff; }
+.cmt { color: #546e7a; font-style: italic; }
+.num { color: #f78c6c; }
+.tag { color: #f07178; }
+.attr { color: #ffcb6b; }
+.val { color: #c3e88d; }
+.prop { color: #80cbc4; }
+
+/* ── TABLES ── */
+.table-wrap { overflow-x: auto; margin: 12px 0; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead { background: var(--bg3); }
+th {
+  padding: 12px 16px;
+  text-align: left;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--text2);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(42,42,62,0.5);
+  color: var(--text2);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(124,106,247,0.04); }
+td code { color: var(--accent2); font-size: 12px; }
+
+/* ── BADGES ── */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.badge-green { background: rgba(6,214,160,0.15); color: var(--accent3); }
+.badge-yellow { background: rgba(245,158,11,0.15); color: var(--accent4); }
+.badge-red { background: rgba(239,68,68,0.15); color: var(--accent5); }
+.badge-blue { background: rgba(59,130,246,0.15); color: var(--accent6); }
+.badge-purple { background: rgba(124,106,247,0.15); color: var(--accent2); }
+
+/* ── TIPS / WARNINGS / INFO ── */
+.tip-box {
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 12px 0;
+  font-size: 13px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.tip-box.tip { background: rgba(6,214,160,0.07); border: 1px solid rgba(6,214,160,0.2); color: #a7f3d0; }
+.tip-box.warn { background: rgba(245,158,11,0.07); border: 1px solid rgba(245,158,11,0.2); color: #fde68a; }
+.tip-box.danger { background: rgba(239,68,68,0.07); border: 1px solid rgba(239,68,68,0.2); color: #fca5a5; }
+.tip-box.info { background: rgba(59,130,246,0.07); border: 1px solid rgba(59,130,246,0.2); color: #93c5fd; }
+.tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+/* ── INTERVIEW Q ── */
+.iq-list { list-style: none; }
+.iq-list li {
+  padding: 10px 14px;
+  border-left: 2px solid var(--accent);
+  background: rgba(124,106,247,0.04);
+  margin-bottom: 6px;
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+  color: var(--text2);
+  transition: all 0.15s;
+  cursor: default;
+}
+.iq-list li:hover { border-left-color: var(--accent2); color: var(--text); background: rgba(124,106,247,0.08); }
+.iq-num { color: var(--accent2); font-weight: 700; font-size: 11px; margin-right: 6px; }
+
+/* ── CONCEPTS ── */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.concept-item {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+.concept-item .name { font-weight: 700; font-size: 13px; margin-bottom: 4px; color: var(--accent2); }
+.concept-item .desc { font-size: 12px; color: var(--text2); }
+
+/* ── FLOW DIAGRAM ── */
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.flow-step {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  min-width: 90px;
+}
+.flow-arrow {
+  color: var(--accent);
+  font-size: 18px;
+  padding: 0 6px;
+  flex-shrink: 0;
+}
+
+/* ── STATS ROW ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+.stat-card .val { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; }
+.stat-card .lbl { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+/* ── PROJECT CARD ── */
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.project-header {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.project-body { padding: 22px; }
+.project-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; }
+.feature-list { list-style: none; }
+.feature-list li {
+  padding: 5px 0;
+  font-size: 13px;
+  color: var(--text2);
+  display: flex;
+  gap: 8px;
+}
+.feature-list li::before { content: '→'; color: var(--accent3); flex-shrink: 0; }
+
+/* ── GIT COMMAND ── */
+.git-cmd {
+  background: #0d0d14;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 6px 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  color: var(--accent3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.git-cmd .prompt { color: var(--text3); }
+.git-desc { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--text2); margin-left: auto; }
+
+/* ── TABS ── */
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.tab {
+  padding: 8px 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text3);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.15s;
+}
+.tab:hover { color: var(--text2); }
+.tab.active { color: var(--accent2); border-bottom-color: var(--accent2); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ── BOX MODEL DIAGRAM ── */
+.box-model-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.bm-margin {
+  background: rgba(239,68,68,0.1);
+  border: 2px dashed rgba(239,68,68,0.4);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  position: relative;
+}
+.bm-border {
+  background: rgba(245,158,11,0.1);
+  border: 2px solid rgba(245,158,11,0.5);
+  border-radius: 8px;
+  padding: 16px;
+}
+.bm-padding {
+  background: rgba(6,214,160,0.1);
+  border: 2px dashed rgba(6,214,160,0.4);
+  border-radius: 6px;
+  padding: 16px;
+}
+.bm-content {
+  background: rgba(124,106,247,0.2);
+  border: 2px solid rgba(124,106,247,0.5);
+  border-radius: 4px;
+  padding: 16px 24px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--accent2);
+}
+.bm-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* ── FLEXBOX / GRID VISUAL ── */
+.flex-demo {
+  display: flex;
+  gap: 8px;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.flex-item {
+  background: var(--accent);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+}
+.flex-item.secondary { background: var(--accent3); }
+.flex-item.tertiary { background: var(--accent4); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  #sidebar { transform: translateX(-260px); transition: transform 0.3s; }
+  #sidebar.open { transform: translateX(0); }
+  #main { margin-left: 0; }
+  .content { padding: 20px; }
+  .page-header { padding: 24px 20px; }
+  .card-grid, .card-grid-3 { grid-template-columns: 1fr; }
+  .page-header h1 { font-size: 24px; }
+}
+
+.mobile-toggle {
+  display: none;
+  position: fixed;
+  bottom: 20px; right: 20px;
+  background: var(--accent);
+  border: none;
+  border-radius: 50%;
+  width: 52px; height: 52px;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 200;
+  color: white;
+  box-shadow: 0 4px 20px rgba(124,106,247,0.4);
+}
+@media (max-width: 900px) { .mobile-toggle { display: flex; align-items: center; justify-content: center; } }
+
+/* ── PROGRESS ── */
+.progress-bar { height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; margin: 6px 0; }
+.progress-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+
+/* ── COLOR SWATCHES ── */
+.color-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.swatch { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.swatch-box { width: 48px; height: 48px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); }
+.swatch-label { font-size: 10px; color: var(--text2); font-family: 'JetBrains Mono', monospace; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+.step-list { list-style: none; counter-reset: steps; }
+.step-list li {
+  counter-increment: steps;
+  padding: 10px 14px 10px 50px;
+  position: relative;
+  font-size: 13px;
+  color: var(--text2);
+  border-bottom: 1px solid rgba(42,42,62,0.4);
+}
+.step-list li:last-child { border-bottom: none; }
+.step-list li::before {
+  content: counter(steps);
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px; height: 22px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  line-height: 22px;
+  text-align: center;
+}
+
+.folder-tree {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  background: #0d0d14;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  line-height: 2;
+  color: var(--text2);
+}
+.folder-tree .dir { color: var(--accent4); }
+.folder-tree .file { color: var(--text2); }
+.folder-tree .file-special { color: var(--accent3); }
+
+/* ── HOOK CARD ── */
+.hook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  margin: 12px 0;
+}
+.hook-card {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.hook-name { font-family: 'JetBrains Mono', monospace; color: var(--react); font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.hook-desc { font-size: 12px; color: var(--text2); margin-bottom: 10px; }
+
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <h1>⚡ FE Handbook</h1>
+    <p>Beginner → Advanced · 2024</p>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Getting Started</div>
+    <a class="nav-item active" onclick="showSection('home')">
+      <span class="nav-dot" style="background:#7c6af7"></span>Overview
+    </a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Core Technologies</div>
+    <a class="nav-item" onclick="showSection('html')">
+      <span class="nav-dot" style="background:#e34c26"></span>HTML5
+    </a>
+    <a class="nav-item" onclick="showSection('css')">
+      <span class="nav-dot" style="background:#264de4"></span>CSS3
+    </a>
+    <a class="nav-item" onclick="showSection('js')">
+      <span class="nav-dot" style="background:#f7df1e"></span>JavaScript
+    </a>
+    <a class="nav-item" onclick="showSection('react')">
+      <span class="nav-dot" style="background:#61dafb"></span>React.js
+    </a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Tools & Workflow</div>
+    <a class="nav-item" onclick="showSection('git')">
+      <span class="nav-dot" style="background:#f05032"></span>Git & GitHub
+    </a>
+    <a class="nav-item" onclick="showSection('api')">
+      <span class="nav-dot" style="background:#06d6a0"></span>API Integration
+    </a>
+    <a class="nav-item" onclick="showSection('deploy')">
+      <span class="nav-dot" style="background:#a78bfa"></span>Deployment
+    </a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Projects</div>
+    <a class="nav-item" onclick="showSection('projects')">
+      <span class="nav-dot" style="background:#f59e0b"></span>Project Ideas
+    </a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Career</div>
+    <a class="nav-item" onclick="showSection('interview')">
+      <span class="nav-dot" style="background:#ef4444"></span>Interview Questions
+    </a>
+  </div>
+</nav>
+
+<button class="mobile-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+
+<!-- MAIN -->
+<main id="main">
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="header-badge">🚀 Complete Developer Reference</div>
+  <h1>Frontend Developer<br>Handbook</h1>
+  <p>A comprehensive cheat sheet from beginner to advanced — HTML5, CSS3, JavaScript, React.js, Git, APIs, Deployment & Interview Prep.</p>
+  <div class="tech-pills">
+    <span class="tech-pill" style="background:rgba(227,76,38,.15);color:#e34c26;border:1px solid rgba(227,76,38,.3)">HTML5</span>
+    <span class="tech-pill" style="background:rgba(38,77,228,.15);color:#82f;border:1px solid rgba(38,77,228,.3)">CSS3</span>
+    <span class="tech-pill" style="background:rgba(247,223,30,.15);color:#f7df1e;border:1px solid rgba(247,223,30,.3)">JavaScript ES6+</span>
+    <span class="tech-pill" style="background:rgba(97,218,251,.15);color:#61dafb;border:1px solid rgba(97,218,251,.3)">React.js</span>
+    <span class="tech-pill" style="background:rgba(240,80,50,.15);color:#f05032;border:1px solid rgba(240,80,50,.3)">Git & GitHub</span>
+    <span class="tech-pill" style="background:rgba(6,214,160,.15);color:#06d6a0;border:1px solid rgba(6,214,160,.3)">API Integration</span>
+    <span class="tech-pill" style="background:rgba(167,139,250,.15);color:#a78bfa;border:1px solid rgba(167,139,250,.3)">Deployment</span>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ════════════════════════════════════════
+     HOME SECTION
+════════════════════════════════════════ -->
+<section id="home" class="section active">
+  <div class="stats-row">
+    <div class="stat-card"><div class="val" style="color:var(--accent2)">8</div><div class="lbl">Technologies</div></div>
+    <div class="stat-card"><div class="val" style="color:var(--accent3)">400+</div><div class="lbl">Interview Qs</div></div>
+    <div class="stat-card"><div class="val" style="color:var(--accent4)">9</div><div class="lbl">Projects</div></div>
+    <div class="stat-card"><div class="val" style="color:var(--accent5)">100+</div><div class="lbl">Code Examples</div></div>
+    <div class="stat-card"><div class="val" style="color:var(--accent6)">50+</div><div class="lbl">Best Practices</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🗺️ Frontend Learning Roadmap</div>
+    <div class="flow" style="gap:4px;align-items:stretch;">
+      <div class="flow-step" style="background:rgba(227,76,38,.1);border-color:rgba(227,76,38,.4);color:#e34c26">HTML5<br><small style="color:var(--text3)">Structure</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:rgba(38,77,228,.1);border-color:rgba(38,77,228,.4);color:#82f">CSS3<br><small style="color:var(--text3)">Style</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:rgba(247,223,30,.1);border-color:rgba(247,223,30,.4);color:#f7df1e">JavaScript<br><small style="color:var(--text3)">Logic</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:rgba(97,218,251,.1);border-color:rgba(97,218,251,.4);color:#61dafb">React.js<br><small style="color:var(--text3)">Framework</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:rgba(240,80,50,.1);border-color:rgba(240,80,50,.4);color:#f05032">Git<br><small style="color:var(--text3)">Version Ctrl</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:rgba(6,214,160,.1);border-color:rgba(6,214,160,.4);color:#06d6a0">Deploy<br><small style="color:var(--text3)">Production</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:rgba(124,106,247,.1);border-color:rgba(124,106,247,.4);color:var(--accent2)">🏆 Job Ready</div>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card" onclick="showSection('html')" style="cursor:pointer">
+      <div class="card-title" style="color:#e34c26">🟠 HTML5</div>
+      <p style="font-size:13px;color:var(--text2)">Semantic markup, forms, accessibility, SEO. The skeleton of every webpage.</p>
+      <div style="margin-top:12px">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Coverage</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:95%;background:#e34c26"></div></div>
+      </div>
+    </div>
+    <div class="card" onclick="showSection('css')" style="cursor:pointer">
+      <div class="card-title" style="color:#264de4">🔵 CSS3</div>
+      <p style="font-size:13px;color:var(--text2)">Flexbox, Grid, animations, responsive design — make it beautiful.</p>
+      <div style="margin-top:12px">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Coverage</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:92%;background:#264de4"></div></div>
+      </div>
+    </div>
+    <div class="card" onclick="showSection('js')" style="cursor:pointer">
+      <div class="card-title" style="color:#f7df1e">🟡 JavaScript</div>
+      <p style="font-size:13px;color:var(--text2)">ES6+, async/await, DOM, fetch API, localStorage — the brain of the web.</p>
+      <div style="margin-top:12px">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Coverage</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:98%;background:#f7df1e"></div></div>
+      </div>
+    </div>
+    <div class="card" onclick="showSection('react')" style="cursor:pointer">
+      <div class="card-title" style="color:#61dafb">⚛️ React.js</div>
+      <p style="font-size:13px;color:var(--text2)">Components, Hooks, Redux Toolkit, Router, Auth — industry standard UI.</p>
+      <div style="margin-top:12px">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Coverage</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:90%;background:#61dafb"></div></div>
+      </div>
+    </div>
+    <div class="card" onclick="showSection('git')" style="cursor:pointer">
+      <div class="card-title" style="color:#f05032">🔴 Git & GitHub</div>
+      <p style="font-size:13px;color:var(--text2)">Commands, branching, PRs, workflow — collaborate like a pro.</p>
+      <div style="margin-top:12px">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Coverage</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:85%;background:#f05032"></div></div>
+      </div>
+    </div>
+    <div class="card" onclick="showSection('interview')" style="cursor:pointer">
+      <div class="card-title" style="color:var(--accent5)">🎯 Interview Prep</div>
+      <p style="font-size:13px;color:var(--text2)">400+ curated interview questions across HTML, CSS, JS, and React.</p>
+      <div style="margin-top:12px">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Questions</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--accent5)"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box tip">
+    <span class="tip-icon">💡</span>
+    <div><strong>How to use this handbook:</strong> Use the sidebar to navigate between topics. Each section includes syntax, real-world usage, interview questions, and best practices. Start from HTML if you're a beginner, or jump directly to any topic for reference.</div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     HTML5 SECTION
+════════════════════════════════════════ -->
+<section id="html" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(227,76,38,.15)">🟠</div>
+    <div>
+      <h2 style="color:#e34c26">HTML5</h2>
+      <p>HyperText Markup Language · The Structure of the Web</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab(this,'html-basics')">Basics</div>
+    <div class="tab" onclick="switchTab(this,'html-semantic')">Semantic</div>
+    <div class="tab" onclick="switchTab(this,'html-forms')">Forms</div>
+    <div class="tab" onclick="switchTab(this,'html-media')">Media</div>
+    <div class="tab" onclick="switchTab(this,'html-seo')">SEO & A11y</div>
+    <div class="tab" onclick="switchTab(this,'html-interview')">Interview</div>
+  </div>
+
+  <!-- BASICS -->
+  <div id="html-basics" class="tab-content active">
+    <div class="card">
+      <div class="card-title">📄 HTML Document Structure</div>
+      <pre><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"en"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"viewport"</span> <span class="attr">content</span>=<span class="val">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"description"</span> <span class="attr">content</span>=<span class="val">"Page description for SEO"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;title&gt;</span>My Page Title<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span> <span class="attr">href</span>=<span class="val">"style.css"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+  <span class="cmt">&lt;!-- Visible content goes here --&gt;</span>
+  <span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"script.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">📝 Headings & Text</div>
+        <pre><span class="tag">&lt;h1&gt;</span>Main Heading (SEO critical)<span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;h2&gt;</span>Section Heading<span class="tag">&lt;/h2&gt;</span>
+<span class="tag">&lt;h3&gt;</span>Sub-section<span class="tag">&lt;/h3&gt;</span>
+<span class="tag">&lt;p&gt;</span>Paragraph text<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;strong&gt;</span>Bold important<span class="tag">&lt;/strong&gt;</span>
+<span class="tag">&lt;em&gt;</span>Italic emphasis<span class="tag">&lt;/em&gt;</span>
+<span class="tag">&lt;br&gt;</span>   <span class="cmt">&lt;!-- line break --&gt;</span>
+<span class="tag">&lt;hr&gt;</span>   <span class="cmt">&lt;!-- horizontal rule --&gt;</span>
+<span class="tag">&lt;span&gt;</span>Inline container<span class="tag">&lt;/span&gt;</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-title">📋 Lists</div>
+        <pre><span class="cmt">&lt;!-- Unordered List --&gt;</span>
+<span class="tag">&lt;ul&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Item one<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Item two<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span>
+
+<span class="cmt">&lt;!-- Ordered List --&gt;</span>
+<span class="tag">&lt;ol&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Step one<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Step two<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ol&gt;</span>
+
+<span class="cmt">&lt;!-- Description List --&gt;</span>
+<span class="tag">&lt;dl&gt;</span>
+  <span class="tag">&lt;dt&gt;</span>Term<span class="tag">&lt;/dt&gt;</span>
+  <span class="tag">&lt;dd&gt;</span>Definition<span class="tag">&lt;/dd&gt;</span>
+<span class="tag">&lt;/dl&gt;</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-title">🔗 Links & Images</div>
+        <pre><span class="cmt">&lt;!-- Anchor Tags --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"https://example.com"</span>
+   <span class="attr">target</span>=<span class="val">"_blank"</span>
+   <span class="attr">rel</span>=<span class="val">"noopener noreferrer"</span><span class="tag">&gt;</span>
+  Link Text
+<span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- Images --&gt;</span>
+<span class="tag">&lt;img</span>
+  <span class="attr">src</span>=<span class="val">"image.jpg"</span>
+  <span class="attr">alt</span>=<span class="val">"Descriptive alt text"</span>
+  <span class="attr">width</span>=<span class="val">"400"</span>
+  <span class="attr">height</span>=<span class="val">"300"</span>
+  <span class="attr">loading</span>=<span class="val">"lazy"</span>
+<span class="tag">&gt;</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-title">📊 Tables</div>
+        <pre><span class="tag">&lt;table&gt;</span>
+  <span class="tag">&lt;thead&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;th</span> <span class="attr">scope</span>=<span class="val">"col"</span><span class="tag">&gt;</span>Name<span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;th</span> <span class="attr">scope</span>=<span class="val">"col"</span><span class="tag">&gt;</span>Role<span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/thead&gt;</span>
+  <span class="tag">&lt;tbody&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;td&gt;</span>Alice<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>Developer<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tbody&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+      </div>
+    </div>
+
+    <div class="tip-box warn">
+      <span class="tip-icon">⚠️</span>
+      <div><strong>Common Mistakes:</strong> Never skip the <code>alt</code> attribute on images. Always use <code>rel="noopener noreferrer"</code> on external links. Don't use <code>&lt;b&gt;</code> and <code>&lt;i&gt;</code> — prefer <code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code> for semantic meaning. Only one <code>&lt;h1&gt;</code> per page.</div>
+    </div>
+  </div>
+
+  <!-- SEMANTIC -->
+  <div id="html-semantic" class="tab-content">
+    <div class="card">
+      <div class="card-title">🏗️ Semantic HTML5 Tags</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tag</th><th>Purpose</th><th>Example Use</th><th>Level</th></tr></thead>
+          <tbody>
+            <tr><td><code>&lt;header&gt;</code></td><td>Site/section header</td><td>Logo, nav bar</td><td><span class="badge badge-green">Basic</span></td></tr>
+            <tr><td><code>&lt;nav&gt;</code></td><td>Navigation links</td><td>Menu, breadcrumbs</td><td><span class="badge badge-green">Basic</span></td></tr>
+            <tr><td><code>&lt;main&gt;</code></td><td>Primary page content</td><td>Core article</td><td><span class="badge badge-green">Basic</span></td></tr>
+            <tr><td><code>&lt;section&gt;</code></td><td>Thematic grouping</td><td>Features, about</td><td><span class="badge badge-green">Basic</span></td></tr>
+            <tr><td><code>&lt;article&gt;</code></td><td>Self-contained content</td><td>Blog post, card</td><td><span class="badge badge-yellow">Mid</span></td></tr>
+            <tr><td><code>&lt;aside&gt;</code></td><td>Sidebar / tangential</td><td>Related content</td><td><span class="badge badge-yellow">Mid</span></td></tr>
+            <tr><td><code>&lt;footer&gt;</code></td><td>Page/section footer</td><td>Copyright, links</td><td><span class="badge badge-green">Basic</span></td></tr>
+            <tr><td><code>&lt;figure&gt;</code></td><td>Media with caption</td><td>Image + caption</td><td><span class="badge badge-yellow">Mid</span></td></tr>
+            <tr><td><code>&lt;figcaption&gt;</code></td><td>Caption for figure</td><td>Image description</td><td><span class="badge badge-yellow">Mid</span></td></tr>
+            <tr><td><code>&lt;details&gt;</code></td><td>Expandable content</td><td>FAQ accordion</td><td><span class="badge badge-red">Advanced</span></td></tr>
+            <tr><td><code>&lt;summary&gt;</code></td><td>Details heading</td><td>FAQ question</td><td><span class="badge badge-red">Advanced</span></td></tr>
+            <tr><td><code>&lt;time&gt;</code></td><td>Date/time value</td><td>Published date</td><td><span class="badge badge-red">Advanced</span></td></tr>
+            <tr><td><code>&lt;mark&gt;</code></td><td>Highlighted text</td><td>Search results</td><td><span class="badge badge-yellow">Mid</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🏠 Semantic Page Layout Example</div>
+      <pre><span class="tag">&lt;body&gt;</span>
+  <span class="tag">&lt;header&gt;</span>
+    <span class="tag">&lt;nav</span> <span class="attr">aria-label</span>=<span class="val">"Main navigation"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;ul&gt;</span>...<span class="tag">&lt;/ul&gt;</span>
+    <span class="tag">&lt;/nav&gt;</span>
+  <span class="tag">&lt;/header&gt;</span>
+
+  <span class="tag">&lt;main</span> <span class="attr">id</span>=<span class="val">"main-content"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;article&gt;</span>
+      <span class="tag">&lt;h1&gt;</span>Article Title<span class="tag">&lt;/h1&gt;</span>
+      <span class="tag">&lt;time</span> <span class="attr">datetime</span>=<span class="val">"2024-01-15"</span><span class="tag">&gt;</span>Jan 15, 2024<span class="tag">&lt;/time&gt;</span>
+      <span class="tag">&lt;section&gt;</span>
+        <span class="tag">&lt;h2&gt;</span>Section Title<span class="tag">&lt;/h2&gt;</span>
+        <span class="tag">&lt;p&gt;</span>Content...<span class="tag">&lt;/p&gt;</span>
+      <span class="tag">&lt;/section&gt;</span>
+    <span class="tag">&lt;/article&gt;</span>
+    <span class="tag">&lt;aside</span> <span class="attr">aria-label</span>=<span class="val">"Related articles"</span><span class="tag">&gt;</span>
+      ...sidebar content
+    <span class="tag">&lt;/aside&gt;</span>
+  <span class="tag">&lt;/main&gt;</span>
+  <span class="tag">&lt;footer&gt;</span>...<span class="tag">&lt;/footer&gt;</span>
+<span class="tag">&lt;/body&gt;</span></pre>
+    </div>
+  </div>
+
+  <!-- FORMS -->
+  <div id="html-forms" class="tab-content">
+    <div class="card">
+      <div class="card-title">📝 Complete Form Example</div>
+      <pre><span class="tag">&lt;form</span> <span class="attr">action</span>=<span class="val">"/submit"</span> <span class="attr">method</span>=<span class="val">"POST"</span> <span class="attr">novalidate</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;fieldset&gt;</span>
+    <span class="tag">&lt;legend&gt;</span>Personal Info<span class="tag">&lt;/legend&gt;</span>
+
+    <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"name"</span><span class="tag">&gt;</span>Full Name *<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span> <span class="attr">id</span>=<span class="val">"name"</span> <span class="attr">name</span>=<span class="val">"name"</span>
+           <span class="attr">required</span> <span class="attr">minlength</span>=<span class="val">"2"</span> <span class="attr">maxlength</span>=<span class="val">"50"</span>
+           <span class="attr">placeholder</span>=<span class="val">"John Doe"</span>
+           <span class="attr">aria-describedby</span>=<span class="val">"name-hint"</span><span class="tag">&gt;</span>
+
+    <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"email"</span><span class="tag">&gt;</span>Email *<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"email"</span> <span class="attr">id</span>=<span class="val">"email"</span> <span class="attr">name</span>=<span class="val">"email"</span> <span class="attr">required</span><span class="tag">&gt;</span>
+
+    <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"password"</span><span class="tag">&gt;</span>Password<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"password"</span> <span class="attr">id</span>=<span class="val">"password"</span>
+           <span class="attr">minlength</span>=<span class="val">"8"</span> <span class="attr">autocomplete</span>=<span class="val">"new-password"</span><span class="tag">&gt;</span>
+
+    <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"dob"</span><span class="tag">&gt;</span>Date of Birth<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"date"</span> <span class="attr">id</span>=<span class="val">"dob"</span><span class="tag">&gt;</span>
+
+    <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"role"</span><span class="tag">&gt;</span>Role<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;select</span> <span class="attr">id</span>=<span class="val">"role"</span> <span class="attr">name</span>=<span class="val">"role"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">""</span><span class="tag">&gt;</span>Select a role<span class="tag">&lt;/option&gt;</span>
+      <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">"dev"</span><span class="tag">&gt;</span>Developer<span class="tag">&lt;/option&gt;</span>
+      <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">"design"</span><span class="tag">&gt;</span>Designer<span class="tag">&lt;/option&gt;</span>
+    <span class="tag">&lt;/select&gt;</span>
+
+    <span class="tag">&lt;textarea</span> <span class="attr">id</span>=<span class="val">"bio"</span> <span class="attr">rows</span>=<span class="val">"4"</span> <span class="attr">cols</span>=<span class="val">"40"</span><span class="tag">&gt;&lt;/textarea&gt;</span>
+
+    <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="val">"submit"</span><span class="tag">&gt;</span>Submit Form<span class="tag">&lt;/button&gt;</span>
+  <span class="tag">&lt;/fieldset&gt;</span>
+<span class="tag">&lt;/form&gt;</span></pre>
+    </div>
+    <div class="card">
+      <div class="card-title">🔤 All HTML5 Input Types</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Input Type</th><th>Use Case</th><th>Special Attributes</th></tr></thead>
+          <tbody>
+            <tr><td><code>text</code></td><td>General text</td><td>minlength, maxlength, pattern</td></tr>
+            <tr><td><code>email</code></td><td>Email validation</td><td>Auto-validates @ format</td></tr>
+            <tr><td><code>password</code></td><td>Hidden text</td><td>autocomplete="new-password"</td></tr>
+            <tr><td><code>number</code></td><td>Numeric input</td><td>min, max, step</td></tr>
+            <tr><td><code>tel</code></td><td>Phone number</td><td>pattern for validation</td></tr>
+            <tr><td><code>url</code></td><td>Web address</td><td>Auto-validates protocol</td></tr>
+            <tr><td><code>date</code></td><td>Date picker</td><td>min, max dates</td></tr>
+            <tr><td><code>time</code></td><td>Time picker</td><td>min, max times</td></tr>
+            <tr><td><code>range</code></td><td>Slider</td><td>min, max, step</td></tr>
+            <tr><td><code>checkbox</code></td><td>Boolean toggle</td><td>checked, value</td></tr>
+            <tr><td><code>radio</code></td><td>Single choice</td><td>name (group), value</td></tr>
+            <tr><td><code>file</code></td><td>Upload files</td><td>accept, multiple</td></tr>
+            <tr><td><code>color</code></td><td>Color picker</td><td>value="#rrggbb"</td></tr>
+            <tr><td><code>search</code></td><td>Search input</td><td>Styled as search field</td></tr>
+            <tr><td><code>hidden</code></td><td>Hidden data</td><td>Not shown to user</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEDIA -->
+  <div id="html-media" class="tab-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">🎵 Audio Element</div>
+        <pre><span class="tag">&lt;audio</span>
+  <span class="attr">controls</span>
+  <span class="attr">preload</span>=<span class="val">"metadata"</span>
+  <span class="attr">aria-label</span>=<span class="val">"Podcast episode"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span>
+    <span class="attr">src</span>=<span class="val">"audio.mp3"</span>
+    <span class="attr">type</span>=<span class="val">"audio/mpeg"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span>
+    <span class="attr">src</span>=<span class="val">"audio.ogg"</span>
+    <span class="attr">type</span>=<span class="val">"audio/ogg"</span><span class="tag">&gt;</span>
+  Your browser does not support audio.
+<span class="tag">&lt;/audio&gt;</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-title">🎬 Video Element</div>
+        <pre><span class="tag">&lt;video</span>
+  <span class="attr">controls</span>
+  <span class="attr">width</span>=<span class="val">"640"</span>
+  <span class="attr">height</span>=<span class="val">"360"</span>
+  <span class="attr">poster</span>=<span class="val">"thumbnail.jpg"</span>
+  <span class="attr">preload</span>=<span class="val">"none"</span>
+  <span class="attr">muted</span> <span class="attr">playsinline</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src</span>=<span class="val">"video.mp4"</span>
+          <span class="attr">type</span>=<span class="val">"video/mp4"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;track</span>
+    <span class="attr">kind</span>=<span class="val">"subtitles"</span>
+    <span class="attr">src</span>=<span class="val">"subs.vtt"</span>
+    <span class="attr">srclang</span>=<span class="val">"en"</span>
+    <span class="attr">label</span>=<span class="val">"English"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/video&gt;</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO & A11Y -->
+  <div id="html-seo" class="tab-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">🔍 SEO Meta Tags</div>
+        <pre><span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;title&gt;</span>Keyword Rich Title | Brand<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"description"</span>
+        <span class="attr">content</span>=<span class="val">"150-160 char description"</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- Open Graph (Social Sharing) --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="val">"og:title"</span>
+        <span class="attr">content</span>=<span class="val">"Page Title"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="val">"og:description"</span>
+        <span class="attr">content</span>=<span class="val">"Description"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="val">"og:image"</span>
+        <span class="attr">content</span>=<span class="val">"https://site.com/image.jpg"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="val">"og:url"</span>
+        <span class="attr">content</span>=<span class="val">"https://site.com/page"</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- Twitter Card --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"twitter:card"</span>
+        <span class="attr">content</span>=<span class="val">"summary_large_image"</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- Canonical URL --&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"canonical"</span>
+        <span class="attr">href</span>=<span class="val">"https://site.com/page"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-title">♿ Accessibility (A11y)</div>
+        <pre><span class="cmt">&lt;!-- ARIA Labels --&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">aria-label</span>=<span class="val">"Close modal"</span><span class="tag">&gt;</span>✕<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;nav</span> <span class="attr">aria-label</span>=<span class="val">"Breadcrumb"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/nav&gt;</span>
+
+<span class="cmt">&lt;!-- Skip to content link --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"#main"</span> <span class="attr">class</span>=<span class="val">"skip-link"</span><span class="tag">&gt;</span>
+  Skip to content
+<span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- Roles --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">role</span>=<span class="val">"alert"</span><span class="tag">&gt;</span>Error message<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">role</span>=<span class="val">"dialog"</span>
+     <span class="attr">aria-modal</span>=<span class="val">"true"</span>
+     <span class="attr">aria-labelledby</span>=<span class="val">"dialog-title"</span><span class="tag">&gt;</span>
+  ...
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="cmt">&lt;!-- Focus management --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">tabindex</span>=<span class="val">"0"</span><span class="tag">&gt;</span>   <span class="cmt">&lt;!-- focusable --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">tabindex</span>=<span class="val">"-1"</span><span class="tag">&gt;</span>...  <span class="cmt">&lt;!-- not in tab order but programmable --&gt;</span></pre>
+      </div>
+    </div>
+    <div class="tip-box tip">
+      <span class="tip-icon">💡</span>
+      <div><strong>A11y Checklist:</strong> Every image needs alt text. Forms need associated labels. Color alone should never convey meaning. Ensure 4.5:1 contrast ratio. All interactive elements must be keyboard-accessible. Use semantic HTML over divs with ARIA when possible.</div>
+    </div>
+  </div>
+
+  <!-- HTML INTERVIEW -->
+  <div id="html-interview" class="tab-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">🎯 Top HTML Interview Questions (Beginner)</div>
+        <ul class="iq-list">
+          <li><span class="iq-num">Q1</span> What is the difference between block and inline elements?</li>
+          <li><span class="iq-num">Q2</span> What is the purpose of the DOCTYPE declaration?</li>
+          <li><span class="iq-num">Q3</span> What is the difference between <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code>?</li>
+          <li><span class="iq-num">Q4</span> What are semantic HTML elements? Give 5 examples.</li>
+          <li><span class="iq-num">Q5</span> What is the difference between <code>id</code> and <code>class</code>?</li>
+          <li><span class="iq-num">Q6</span> What is the purpose of the <code>alt</code> attribute on images?</li>
+          <li><span class="iq-num">Q7</span> What are HTML5 new input types?</li>
+          <li><span class="iq-num">Q8</span> What is the difference between <code>GET</code> and <code>POST</code> form methods?</li>
+          <li><span class="iq-num">Q9</span> What is the difference between <code>&lt;strong&gt;</code> and <code>&lt;b&gt;</code>?</li>
+          <li><span class="iq-num">Q10</span> How do you make a website accessible?</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">🎯 Top HTML Interview Questions (Advanced)</div>
+        <ul class="iq-list">
+          <li><span class="iq-num">Q11</span> What is the difference between <code>src</code> and <code>href</code> attributes?</li>
+          <li><span class="iq-num">Q12</span> Explain data attributes and their use cases.</li>
+          <li><span class="iq-num">Q13</span> What is the Critical Rendering Path in browsers?</li>
+          <li><span class="iq-num">Q14</span> What is the difference between <code>defer</code> and <code>async</code> on scripts?</li>
+          <li><span class="iq-num">Q15</span> What are Web Components? Explain Shadow DOM.</li>
+          <li><span class="iq-num">Q16</span> How does browser caching work with HTML?</li>
+          <li><span class="iq-num">Q17</span> What is the Content Security Policy (CSP)?</li>
+          <li><span class="iq-num">Q18</span> Explain ARIA roles and when to use them.</li>
+          <li><span class="iq-num">Q19</span> What is the difference between <code>canvas</code> and <code>svg</code>?</li>
+          <li><span class="iq-num">Q20</span> How do you optimize HTML for SEO?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     CSS3 SECTION
+════════════════════════════════════════ -->
+<section id="css" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(38,77,228,.15)">🔵</div>
+    <div>
+      <h2 style="color:#264de4">CSS3</h2>
+      <p>Cascading Style Sheets · Design, Layout & Animation</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab(this,'css-basics')">Selectors & Box</div>
+    <div class="tab" onclick="switchTab(this,'css-layout')">Flexbox & Grid</div>
+    <div class="tab" onclick="switchTab(this,'css-responsive')">Responsive</div>
+    <div class="tab" onclick="switchTab(this,'css-anim')">Animations</div>
+    <div class="tab" onclick="switchTab(this,'css-modern')">Modern CSS</div>
+    <div class="tab" onclick="switchTab(this,'css-interview')">Interview</div>
+  </div>
+
+  <div id="css-basics" class="tab-content active">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">🎯 CSS Selectors</div>
+        <pre><span class="cmt">/* Universal */</span>
+* { <span class="prop">margin</span>: <span class="num">0</span>; }
+
+<span class="cmt">/* Element */</span>
+<span class="fn">p</span> { <span class="prop">color</span>: <span class="str">blue</span>; }
+
+<span class="cmt">/* Class */</span>
+.<span class="fn">card</span> { <span class="prop">padding</span>: <span class="num">16px</span>; }
+
+<span class="cmt">/* ID */</span>
+<span class="fn">#header</span> { <span class="prop">position</span>: <span class="str">fixed</span>; }
+
+<span class="cmt">/* Descendant */</span>
+<span class="fn">nav a</span> { <span class="prop">text-decoration</span>: <span class="str">none</span>; }
+
+<span class="cmt">/* Child */</span>
+<span class="fn">ul > li</span> { <span class="prop">list-style</span>: <span class="str">none</span>; }
+
+<span class="cmt">/* Pseudo-class */</span>
+<span class="fn">a:hover</span> { <span class="prop">color</span>: <span class="str">purple</span>; }
+<span class="fn">li:nth-child(2n)</span> { <span class="prop">background</span>: <span class="str">#f0f</span>; }
+<span class="fn">input:focus</span> { <span class="prop">outline</span>: <span class="str">2px solid blue</span>; }
+
+<span class="cmt">/* Pseudo-element */</span>
+<span class="fn">p::first-line</span> { <span class="prop">font-weight</span>: <span class="str">bold</span>; }
+<span class="fn">.card::before</span> { <span class="prop">content</span>: <span class="str">'★'</span>; }
+
+<span class="cmt">/* Attribute */</span>
+<span class="fn">input[type="email"]</span> { <span class="prop">border</span>: <span class="str">2px solid green</span>; }
+
+<span class="cmt">/* Combinator */</span>
+<span class="fn">h1 + p</span> { <span class="prop">margin-top</span>: <span class="num">0</span>; }  <span class="cmt">/* adjacent sibling */</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-title">📦 Box Model Diagram</div>
+        <div class="box-model-diagram">
+          <div class="bm-margin">
+            <div class="bm-label" style="color:#ef4444;margin-bottom:8px">MARGIN</div>
+            <div class="bm-border">
+              <div class="bm-label" style="color:#f59e0b;margin-bottom:8px">BORDER</div>
+              <div class="bm-padding">
+                <div class="bm-label" style="color:#06d6a0;margin-bottom:8px">PADDING</div>
+                <div class="bm-content">CONTENT</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <pre style="margin-top:10px"><span class="fn">.box</span> {
+  <span class="cmt">/* Content */</span>
+  <span class="prop">width</span>: <span class="num">200px</span>;
+  <span class="prop">height</span>: <span class="num">100px</span>;
+  <span class="cmt">/* Padding (inside border) */</span>
+  <span class="prop">padding</span>: <span class="num">16px 20px</span>;
+  <span class="cmt">/* Border */</span>
+  <span class="prop">border</span>: <span class="num">2px</span> <span class="str">solid #333</span>;
+  <span class="cmt">/* Margin (outside border) */</span>
+  <span class="prop">margin</span>: <span class="num">24px auto</span>;
+  <span class="cmt">/* box-sizing: includes padding+border in width */</span>
+  <span class="prop">box-sizing</span>: <span class="str">border-box</span>;
+}</pre>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🎨 Colors & Units</div>
+      <div class="two-col">
+        <div>
+          <p style="font-size:12px;color:var(--text2);margin-bottom:8px">Color Formats:</p>
+          <pre><span class="prop">color</span>: <span class="str">red</span>;               <span class="cmt">/* Named */</span>
+<span class="prop">color</span>: <span class="str">#ff0000</span>;          <span class="cmt">/* Hex */</span>
+<span class="prop">color</span>: <span class="str">#f00</span>;             <span class="cmt">/* Short hex */</span>
+<span class="prop">color</span>: <span class="fn">rgb</span>(<span class="num">255,0,0</span>);      <span class="cmt">/* RGB */</span>
+<span class="prop">color</span>: <span class="fn">rgba</span>(<span class="num">255,0,0,.5</span>); <span class="cmt">/* RGBA */</span>
+<span class="prop">color</span>: <span class="fn">hsl</span>(<span class="num">0,100%,50%</span>);  <span class="cmt">/* HSL */</span>
+<span class="prop">color</span>: <span class="fn">oklch</span>(<span class="num">62% .2 30</span>); <span class="cmt">/* Modern */</span></pre>
+        </div>
+        <div>
+          <p style="font-size:12px;color:var(--text2);margin-bottom:8px">CSS Units:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Unit</th><th>Relative to</th><th>Best for</th></tr></thead>
+              <tbody>
+                <tr><td><code>px</code></td><td>Device pixels</td><td>Borders, fixed</td></tr>
+                <tr><td><code>rem</code></td><td>Root font-size</td><td>Spacing, text</td></tr>
+                <tr><td><code>em</code></td><td>Parent font</td><td>Component spacing</td></tr>
+                <tr><td><code>%</code></td><td>Parent size</td><td>Fluid width</td></tr>
+                <tr><td><code>vw/vh</code></td><td>Viewport</td><td>Full-screen</td></tr>
+                <tr><td><code>clamp()</code></td><td>Min/max range</td><td>Fluid type</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="css-layout" class="tab-content">
+    <div class="card">
+      <div class="card-title">📐 Flexbox — Complete Reference</div>
+      <div class="two-col">
+        <div>
+          <p style="font-size:12px;color:var(--accent3);font-weight:700;margin-bottom:6px">Container Properties:</p>
+          <pre><span class="fn">.flex-container</span> {
+  <span class="prop">display</span>: <span class="str">flex</span>;
+  <span class="prop">flex-direction</span>: <span class="str">row</span>; <span class="cmt">/* row | column */</span>
+  <span class="prop">justify-content</span>: <span class="str">space-between</span>;
+  <span class="cmt">/* flex-start | center | space-between |
+     space-around | space-evenly | end */</span>
+  <span class="prop">align-items</span>: <span class="str">center</span>;
+  <span class="cmt">/* stretch | flex-start | flex-end |
+     center | baseline */</span>
+  <span class="prop">flex-wrap</span>: <span class="str">wrap</span>;
+  <span class="prop">gap</span>: <span class="num">16px</span>;
+  <span class="prop">align-content</span>: <span class="str">flex-start</span>; <span class="cmt">/* multi-line */</span>
+}</pre>
+        </div>
+        <div>
+          <p style="font-size:12px;color:var(--accent3);font-weight:700;margin-bottom:6px">Item Properties:</p>
+          <pre><span class="fn">.flex-item</span> {
+  <span class="prop">flex-grow</span>: <span class="num">1</span>;   <span class="cmt">/* fill remaining */</span>
+  <span class="prop">flex-shrink</span>: <span class="num">0</span>; <span class="cmt">/* don't shrink */</span>
+  <span class="prop">flex-basis</span>: <span class="str">auto</span>;
+  <span class="cmt">/* Shorthand: grow shrink basis */</span>
+  <span class="prop">flex</span>: <span class="num">1 0 200px</span>;
+  <span class="prop">align-self</span>: <span class="str">flex-end</span>; <span class="cmt">/* override align-items */</span>
+  <span class="prop">order</span>: <span class="num">-1</span>;  <span class="cmt">/* reorder without HTML change */</span>
+}</pre>
+          <div class="flex-demo" style="margin-top:10px">
+            <div class="flex-item">1</div>
+            <div class="flex-item secondary">2</div>
+            <div class="flex-item tertiary">3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">⚡ CSS Grid — Complete Reference</div>
+      <pre><span class="fn">.grid-container</span> {
+  <span class="prop">display</span>: <span class="str">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="num">1fr 2fr 1fr</span>;       <span class="cmt">/* 3 columns */</span>
+  <span class="prop">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="num">3, 1fr</span>);     <span class="cmt">/* same */</span>
+  <span class="prop">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="str">auto-fill</span>, <span class="fn">minmax</span>(<span class="num">200px, 1fr</span>)); <span class="cmt">/* responsive! */</span>
+  <span class="prop">grid-template-rows</span>: <span class="str">auto 1fr auto</span>;
+  <span class="prop">gap</span>: <span class="num">20px 16px</span>;       <span class="cmt">/* row-gap col-gap */</span>
+  <span class="prop">grid-template-areas</span>:
+    <span class="str">"header header header"</span>
+    <span class="str">"sidebar main aside"</span>
+    <span class="str">"footer footer footer"</span>;
+}
+
+<span class="fn">.header</span> { <span class="prop">grid-area</span>: <span class="str">header</span>; }
+<span class="fn">.sidebar</span> { <span class="prop">grid-area</span>: <span class="str">sidebar</span>; }
+<span class="fn">.main</span> { <span class="prop">grid-area</span>: <span class="str">main</span>; }
+
+<span class="fn">.item-span</span> {
+  <span class="prop">grid-column</span>: <span class="num">1 / 3</span>;    <span class="cmt">/* span 2 columns */</span>
+  <span class="prop">grid-row</span>: <span class="num">1 / span 2</span>;  <span class="cmt">/* span 2 rows */</span>
+}</pre>
+    </div>
+  </div>
+
+  <div id="css-responsive" class="tab-content">
+    <div class="card">
+      <div class="card-title">📱 Media Queries — Breakpoints</div>
+      <pre><span class="cmt">/* Mobile First Approach (recommended) */</span>
+<span class="cmt">/* Base styles = mobile */</span>
+.<span class="fn">container</span> { <span class="prop">padding</span>: <span class="num">16px</span>; }
+
+<span class="cmt">/* Tablet — 768px+ */</span>
+<span class="kw">@media</span> (<span class="prop">min-width</span>: <span class="num">768px</span>) {
+  .<span class="fn">container</span> { <span class="prop">max-width</span>: <span class="num">960px</span>; <span class="prop">margin</span>: <span class="str">0 auto</span>; }
+}
+
+<span class="cmt">/* Desktop — 1024px+ */</span>
+<span class="kw">@media</span> (<span class="prop">min-width</span>: <span class="num">1024px</span>) {
+  .<span class="fn">container</span> { <span class="prop">max-width</span>: <span class="num">1200px</span>; }
+}
+
+<span class="cmt">/* Large screens — 1440px+ */</span>
+<span class="kw">@media</span> (<span class="prop">min-width</span>: <span class="num">1440px</span>) {
+  .<span class="fn">container</span> { <span class="prop">max-width</span>: <span class="num">1400px</span>; }
+}
+
+<span class="cmt">/* Prefer dark mode */</span>
+<span class="kw">@media</span> (<span class="prop">prefers-color-scheme</span>: <span class="str">dark</span>) {
+  <span class="fn">body</span> { <span class="prop">background</span>: <span class="str">#000</span>; <span class="prop">color</span>: <span class="str">#fff</span>; }
+}
+
+<span class="cmt">/* Reduce motion */</span>
+<span class="kw">@media</span> (<span class="prop">prefers-reduced-motion</span>: <span class="str">reduce</span>) {
+  * { <span class="prop">animation</span>: <span class="str">none !important</span>; }
+}
+
+<span class="cmt">/* Print */</span>
+<span class="kw">@media</span> <span class="str">print</span> {
+  .<span class="fn">no-print</span> { <span class="prop">display</span>: <span class="str">none</span>; }
+}</pre>
+    </div>
+    <div class="card">
+      <div class="card-title">📐 Responsive Techniques</div>
+      <pre><span class="cmt">/* Fluid Typography with clamp() */</span>
+<span class="fn">h1</span> {
+  <span class="cmt">/* min: 24px, preferred: 4vw, max: 56px */</span>
+  <span class="prop">font-size</span>: <span class="fn">clamp</span>(<span class="num">24px, 4vw, 56px</span>);
+}
+
+<span class="cmt">/* Fluid Spacing */</span>
+.<span class="fn">section</span> {
+  <span class="prop">padding</span>: <span class="fn">clamp</span>(<span class="num">32px, 5vw, 80px</span>);
+}
+
+<span class="cmt">/* Responsive Image */</span>
+<span class="fn">img</span> {
+  <span class="prop">max-width</span>: <span class="num">100%</span>;
+  <span class="prop">height</span>: <span class="str">auto</span>;
+  <span class="prop">display</span>: <span class="str">block</span>;
+}
+
+<span class="cmt">/* Responsive Grid — auto cards */</span>
+.<span class="fn">grid</span> {
+  <span class="prop">display</span>: <span class="str">grid</span>;
+  <span class="prop">grid-template-columns</span>:
+    <span class="fn">repeat</span>(<span class="str">auto-fit</span>, <span class="fn">minmax</span>(<span class="num">250px, 1fr</span>));
+  <span class="prop">gap</span>: <span class="num">24px</span>;
+}
+
+<span class="cmt">/* Container Queries (modern) */</span>
+.<span class="fn">parent</span> { <span class="prop">container-type</span>: <span class="str">inline-size</span>; }
+<span class="kw">@container</span> (<span class="prop">min-width</span>: <span class="num">400px</span>) {
+  .<span class="fn">child</span> { <span class="prop">font-size</span>: <span class="num">1.2rem</span>; }
+}</pre>
+    </div>
+  </div>
+
+  <div id="css-anim" class="tab-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">🎬 Transitions</div>
+        <pre><span class="fn">.button</span> {
+  <span class="prop">background</span>: <span class="str">blue</span>;
+  <span class="cmt">/* property | duration | easing | delay */</span>
+  <span class="prop">transition</span>: <span class="str">all 0.3s ease-in-out 0s</span>;
+}
+<span class="fn">.button:hover</span> {
+  <span class="prop">background</span>: <span class="str">purple</span>;
+  <span class="prop">transform</span>: <span class="fn">scale</span>(<span class="num">1.05</span>);
+  <span class="prop">box-shadow</span>: <span class="str">0 8px 24px rgba(0,0,0,0.2)</span>;
+}
+
+<span class="cmt">/* Best practice: only animate these */</span>
+<span class="cmt">/* transform, opacity (GPU-accelerated) */</span>
+<span class="fn">.smooth</span> {
+  <span class="prop">transition</span>: <span class="str">transform 0.2s ease,
+              opacity 0.2s ease</span>;
+}</pre>
+      </div>
+      <div class="card">
+        <div class="card-title">✨ Keyframe Animations</div>
+        <pre><span class="kw">@keyframes</span> <span class="fn">fadeInUp</span> {
+  <span class="num">0%</span> {
+    <span class="prop">opacity</span>: <span class="num">0</span>;
+    <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="num">30px</span>);
+  }
+  <span class="num">100%</span> {
+    <span class="prop">opacity</span>: <span class="num">1</span>;
+    <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="num">0</span>);
+  }
+}
+
+.<span class="fn">animated</span> {
+  <span class="prop">animation</span>:
+    <span class="fn">fadeInUp</span>    <span class="cmt">/* name */</span>
+    <span class="num">0.6s</span>        <span class="cmt">/* duration */</span>
+    <span class="str">ease-out</span>    <span class="cmt">/* easing */</span>
+    <span class="num">0.2s</span>        <span class="cmt">/* delay */</span>
+    <span class="str">forwards</span>;  <span class="cmt">/* fill-mode */</span>
+}
+
+<span class="kw">@keyframes</span> <span class="fn">spin</span> {
+  <span class="str">to</span> { <span class="prop">transform</span>: <span class="fn">rotate</span>(<span class="num">360deg</span>); }
+}
+.<span class="fn">loader</span> {
+  <span class="prop">animation</span>: <span class="fn">spin</span> <span class="num">1s</span> <span class="str">linear infinite</span>;
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div id="css-modern" class="tab-content">
+    <div class="card">
+      <div class="card-title">🎨 CSS Custom Properties (Variables)</div>
+      <pre><span class="cmt">/* Define in :root for global scope */</span>
+<span class="fn">:root</span> {
+  <span class="prop">--color-primary</span>: <span class="str">#6366f1</span>;
+  <span class="prop">--color-bg</span>: <span class="str">#ffffff</span>;
+  <span class="prop">--spacing-sm</span>: <span class="num">8px</span>;
+  <span class="prop">--spacing-md</span>: <span class="num">16px</span>;
+  <span class="prop">--spacing-lg</span>: <span class="num">32px</span>;
+  <span class="prop">--font-size-base</span>: <span class="num">16px</span>;
+  <span class="prop">--border-radius</span>: <span class="num">8px</span>;
+  <span class="prop">--shadow</span>: <span class="str">0 4px 12px rgba(0,0,0,0.1)</span>;
+}
+
+<span class="cmt">/* Dark mode override */</span>
+<span class="kw">@media</span> (<span class="prop">prefers-color-scheme</span>: <span class="str">dark</span>) {
+  <span class="fn">:root</span> {
+    <span class="prop">--color-bg</span>: <span class="str">#0f0f0f</span>;
+  }
+}
+
+<span class="cmt">/* Usage */</span>
+.<span class="fn">button</span> {
+  <span class="prop">background</span>: <span class="fn">var</span>(<span class="prop">--color-primary</span>);
+  <span class="prop">padding</span>: <span class="fn">var</span>(<span class="prop">--spacing-sm</span>) <span class="fn">var</span>(<span class="prop">--spacing-md</span>);
+  <span class="prop">border-radius</span>: <span class="fn">var</span>(<span class="prop">--border-radius</span>);
+  <span class="prop">box-shadow</span>: <span class="fn">var</span>(<span class="prop">--shadow</span>);
+}
+
+<span class="cmt">/* Dynamic update via JS */</span>
+<span class="cmt">// document.documentElement.style</span>
+<span class="cmt">//   .setProperty('--color-primary', '#f00');</span></pre>
+    </div>
+  </div>
+
+  <div id="css-interview" class="tab-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">🎯 Top CSS Interview Questions</div>
+        <ul class="iq-list">
+          <li><span class="iq-num">Q1</span> What is the CSS specificity hierarchy?</li>
+          <li><span class="iq-num">Q2</span> Explain the Box Model. What is <code>box-sizing: border-box</code>?</li>
+          <li><span class="iq-num">Q3</span> What is the difference between Flexbox and Grid?</li>
+          <li><span class="iq-num">Q4</span> How do you center an element horizontally and vertically?</li>
+          <li><span class="iq-num">Q5</span> What is the difference between <code>position: relative</code>, <code>absolute</code>, <code>fixed</code>, and <code>sticky</code>?</li>
+          <li><span class="iq-num">Q6</span> Explain CSS specificity and how to avoid <code>!important</code>.</li>
+          <li><span class="iq-num">Q7</span> What is the difference between <code>display: none</code> and <code>visibility: hidden</code>?</li>
+          <li><span class="iq-num">Q8</span> How do CSS Custom Properties (variables) work?</li>
+          <li><span class="iq-num">Q9</span> What is a CSS preprocessor? SASS vs LESS?</li>
+          <li><span class="iq-num">Q10</span> What is BEM naming convention?</li>
+          <li><span class="iq-num">Q11</span> How do you create a CSS animation?</li>
+          <li><span class="iq-num">Q12</span> What are CSS pseudo-elements vs pseudo-classes?</li>
+          <li><span class="iq-num">Q13</span> What is CSS Grid's <code>auto-fill</code> vs <code>auto-fit</code>?</li>
+          <li><span class="iq-num">Q14</span> Explain CSS specificity with an example.</li>
+          <li><span class="iq-num">Q15</span> What is the stacking context in CSS (z-index)?</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">💡 CSS Best Practices</div>
+        <ul class="iq-list">
+          <li>Use <code>rem</code> for font sizes, <code>em</code> for component spacing</li>
+          <li>Always use <code>box-sizing: border-box</code> globally</li>
+          <li>Use CSS variables for design tokens</li>
+          <li>Prefer Flexbox/Grid over floats or inline-block</li>
+          <li>Mobile-first media queries (min-width)</li>
+          <li>Use <code>transform</code> and <code>opacity</code> for animations (GPU)</li>
+          <li>Avoid deeply nested selectors (max 3 levels)</li>
+          <li>Use <code>:focus-visible</code> instead of removing outlines</li>
+          <li>Avoid <code>!important</code> — fix specificity instead</li>
+          <li>Use <code>clamp()</code> for fluid typography</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     JAVASCRIPT SECTION
+════════════════════════════════════════ -->
+<section id="js" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(247,223,30,.15)">🟡</div>
+    <div>
+      <h2 style="color:#f7df1e">JavaScript ES6+</h2>
+      <p>The Programming Language of the Web</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab(this,'js-vars')">Variables & Types</div>
+    <div class="tab" onclick="switchTab(this,'js-functions')">Functions</div>
+    <div class="tab" onclick="switchTab(this,'js-arrays')">Arrays & Objects</div>
+    <div class="tab" onclick="switchTab(this,'js-dom')">DOM & Events</div>
+    <div class="tab" onclick="switchTab(this,'js-async')">Async / Fetch</div>
+    <div class="tab" onclick="switchTab(this,'js-storage')">Storage & Errors</div>
+    <div class="tab" onclick="switchTab(this,'js-interview')">Interview</div>
+  </div>
+
+  <div id="js-vars" class="tab-content active">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">📦 Variables</div>
+        <pre><span class="cmt">// var — function scoped, hoisted (avoid)</span>
+<span class="kw">var</span> name = <span class="str">'Alice'</span>;
+
+<span class="cmt">// let — block scoped, reassignable</span>
+<span class="kw">let</span> count = <span class="num">0</span>;
+count = <span class="num">1</span>; <span class="cmt">// ✅ ok</span>
+
+<span class="cmt">// const — block scoped, not reassignable</span>
+<span class="kw">const</span> PI = <span class="num">3.14</span>;
+<span class="cmt">// PI = 3.15; ❌ TypeError</span>
+
+<span class="cmt">// const with objects — reference is const</span>
+<span class="kw">const</span> user = { name: <span class="str">'Bob'</span> };
+user.name = <span class="str">'Alice'</span>; <span class="cmt">// ✅ property can change</span>
+<span class="cmt">// user = {}; ❌ cannot reassign reference</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-title">🔢 Data Types</div>
+        <pre><span class="cmt">// Primitives</span>
+<span class="kw">let</span> str = <span class="str">'text'</span>;        <span class="cmt">// String</span>
+<span class="kw">let</span> num = <span class="num">42</span>;           <span class="cmt">// Number</span>
+<span class="kw">let</span> big = <span class="num">9007n</span>;        <span class="cmt">// BigInt</span>
+<span class="kw">let</span> bool = <span class="kw">true</span>;        <span class="cmt">// Boolean</span>
+<span class="kw">let</span> nothing = <span class="kw">null</span>;     <span class="cmt">// Null</span>
+<span class="kw">let</span> undef;              <span class="cmt">// Undefined</span>
+<span class="kw">let</span> sym = <span class="fn">Symbol</span>(<span class="str">'id'</span>);<span class="cmt">// Symbol</span>
+
+<span class="cmt">// Reference Types</span>
+<span class="kw">let</span> arr = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>];     <span class="cmt">// Array</span>
+<span class="kw">let</span> obj = { key: <span class="str">'val'</span>}; <span class="cmt">// Object</span>
+<span class="kw">let</span> fn = () => {};       <span class="cmt">// Function</span>
+
+<span class="cmt">// Type checking</span>
+<span class="kw">typeof</span> <span class="str">'hello'</span>   <span class="cmt">// 'string'</span>
+<span class="kw">typeof</span> <span class="num">42</span>        <span class="cmt">// 'number'</span>
+<span class="kw">typeof</span> <span class="kw">null</span>     <span class="cmt">// 'object' (bug!)</span>
+Array.<span class="fn">isArray</span>(arr) <span class="cmt">// true</span></pre>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">⚡ ES6+ Destructuring & Spread</div>
+      <pre><span class="cmt">// Array Destructuring</span>
+<span class="kw">const</span> [first, second, ...rest] = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>];
+<span class="cmt">// first=1, second=2, rest=[3,4]</span>
+
+<span class="cmt">// Object Destructuring</span>
+<span class="kw">const</span> { name, age, city = <span class="str">'NYC'</span> } = user;
+<span class="cmt">// with default value for city</span>
+
+<span class="cmt">// Renaming</span>
+<span class="kw">const</span> { name: userName } = user;
+
+<span class="cmt">// Nested Destructuring</span>
+<span class="kw">const</span> { address: { street } } = user;
+
+<span class="cmt">// Spread operator</span>
+<span class="kw">const</span> arr2 = [...arr, <span class="num">4</span>, <span class="num">5</span>];
+<span class="kw">const</span> obj2 = { ...obj, newProp: <span class="str">'value'</span> };
+
+<span class="cmt">// Template Literals</span>
+<span class="kw">const</span> msg = <span class="str">`Hello, <span class="kw">${name}</span>! You are <span class="kw">${age}</span> years old.`</span>;
+
+<span class="cmt">// Optional Chaining</span>
+<span class="kw">const</span> street = user?.address?.street; <span class="cmt">// no error if undefined</span>
+
+<span class="cmt">// Nullish Coalescing</span>
+<span class="kw">const</span> val = user.name ?? <span class="str">'Anonymous'</span>; <span class="cmt">// if null or undefined</span></pre>
+    </div>
+  </div>
+
+  <div id="js-functions" class="tab-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">⚙️ Function Types</div>
+        <pre><span class="cmt">// Function Declaration (hoisted)</span>
+<span class="kw">function</span> <span class="fn">greet</span>(name) {
+  <span class="kw">return</span> <span class="str">`Hello, <span class="kw">${name}</span>`</span>;
+}
+
+<span class="cmt">// Function Expression</span>
+<span class="kw">const</span> greet = <span class="kw">function</span>(name) {
+  <span class="kw">return</span> <span class="str">`Hello, <span class="kw">${name}</span>`</span>;
+};
+
+<span class="cmt">// Arrow Function (ES6)</span>
+<span class="kw">const</span> greet = (name) => <span class="str">`Hello, <span class="kw">${name}</span>`</span>;
+<span class="kw">const</span> add = (a, b) => a + b;
+<span class="kw">const</span> double = n => n * <span class="num">2</span>;
+
+<span class="cmt">// Default Parameters</span>
+<span class="kw">const</span> <span class="fn">power</span> = (base, exp = <span class="num">2</span>) => base ** exp;
+
+<span class="cmt">// Rest Parameters</span>
+<span class="kw">const</span> <span class="fn">sum</span> = (...nums) =>
+  nums.<span class="fn">reduce</span>((acc, n) => acc + n, <span class="num">0</span>);
+<span class="fn">sum</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>); <span class="cmt">// 10</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-title">🔄 Higher Order Functions</div>
+        <pre><span class="cmt">// Callback pattern</span>
+<span class="kw">function</span> <span class="fn">doTask</span>(task, callback) {
+  task();
+  <span class="fn">callback</span>(<span class="str">'done'</span>);
+}
+
+<span class="cmt">// Closures</span>
+<span class="kw">function</span> <span class="fn">counter</span>() {
+  <span class="kw">let</span> count = <span class="num">0</span>;
+  <span class="kw">return</span> {
+    increment: () => ++count,
+    get: () => count
+  };
+}
+<span class="kw">const</span> c = <span class="fn">counter</span>();
+c.<span class="fn">increment</span>(); <span class="cmt">// 1</span>
+c.<span class="fn">increment</span>(); <span class="cmt">// 2</span>
+
+<span class="cmt">// Currying</span>
+<span class="kw">const</span> multiply = a => b => a * b;
+<span class="kw">const</span> double = <span class="fn">multiply</span>(<span class="num">2</span>);
+<span class="fn">double</span>(<span class="num">5</span>); <span class="cmt">// 10</span>
+
+<span class="cmt">// Memoization</span>
+<span class="kw">function</span> <span class="fn">memoize</span>(fn) {
+  <span class="kw">const</span> cache = {};
+  <span class="kw">return</span> (...args) => {
+    <span class="kw">const</span> key = <span class="fn">JSON.stringify</span>(args);
+    <span class="kw">return</span> cache[key] ??= <span class="fn">fn</span>(...args);
+  };
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div id="js-arrays" class="tab-content">
+    <div class="card">
+      <div class="card-title">📚 Array Methods — Complete Guide</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Method</th><th>Purpose</th><th>Returns</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><code>map()</code></td><td>Transform each item</td><td>New array</td><td><code>[1,2,3].map(x => x*2) → [2,4,6]</code></td></tr>
+            <tr><td><code>filter()</code></td><td>Keep items matching condition</td><td>New array</td><td><code>[1,2,3].filter(x => x>1) → [2,3]</code></td></tr>
+            <tr><td><code>reduce()</code></td><td>Accumulate to single value</td><td>Any value</td><td><code>[1,2,3].reduce((a,b)=>a+b,0) → 6</code></td></tr>
+            <tr><td><code>find()</code></td><td>First matching item</td><td>Item or undefined</td><td><code>[1,2,3].find(x => x>1) → 2</code></td></tr>
+            <tr><td><code>findIndex()</code></td><td>Index of first match</td><td>Number</td><td><code>[1,2,3].findIndex(x=>x>1) → 1</code></td></tr>
+            <tr><td><code>some()</code></td><td>Any item matches?</td><td>Boolean</td><td><code>[1,2,3].some(x => x>2) → true</code></td></tr>
+            <tr><td><code>every()</code></td><td>All items match?</td><td>Boolean</td><td><code>[1,2,3].every(x => x>0) → true</code></td></tr>
+            <tr><td><code>includes()</code></td><td>Array contains value?</td><td>Boolean</td><td><code>[1,2,3].includes(2) → true</code></td></tr>
+            <tr><td><code>flat()</code></td><td>Flatten nested arrays</td><td>New array</td><td><code>[[1],[2,3]].flat() → [1,2,3]</code></td></tr>
+            <tr><td><code>flatMap()</code></td><td>Map then flatten</td><td>New array</td><td><code>[1,2].flatMap(x=>[x,x*2]) → [1,2,2,4]</code></td></tr>
+            <tr><td><code>forEach()</code></td><td>Iterate (side effects)</td><td>undefined</td><td><code>[1,2].forEach(x => console.log(x))</code></td></tr>
+            <tr><td><code>sort()</code></td><td>Sort in-place</td><td>Same array</td><td><code>[3,1,2].sort((a,b)=>a-b) → [1,2,3]</code></td></tr>
+            <tr><td><code>slice()</code></td><td>Extract portion</td><td>New array</td><td><code>[1,2,3,4].slice(1,3) → [2,3]</code></td></tr>
+            <tr><td><code>splice()</code></td><td>Remove/insert items</td><td>Removed items</td><td><code>arr.splice(1,1,'new')</code></td></tr>
+            <tr><td><code>concat()</code></td><td>Merge arrays</td><td>New array</td><td><code>[1,2].concat([3,4]) → [1,2,3,4]</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🗂️ Objects — ES6+ Features</div>
+      <pre><span class="cmt">// Shorthand properties</span>
+<span class="kw">const</span> name = <span class="str">'Alice'</span>, age = <span class="num">30</span>;
+<span class="kw">const</span> user = { name, age }; <span class="cmt">// same as { name: name, age: age }</span>
+
+<span class="cmt">// Computed property names</span>
+<span class="kw">const</span> key = <span class="str">'dynamic'</span>;
+<span class="kw">const</span> obj = { [key]: <span class="str">'value'</span> }; <span class="cmt">// { dynamic: 'value' }</span>
+
+<span class="cmt">// Object methods</span>
+<span class="fn">Object.keys</span>(obj)    <span class="cmt">// ['name','age']</span>
+<span class="fn">Object.values</span>(obj)  <span class="cmt">// ['Alice', 30]</span>
+<span class="fn">Object.entries</span>(obj) <span class="cmt">// [['name','Alice'],['age',30]]</span>
+<span class="fn">Object.assign</span>({}, obj, { extra: <span class="num">1</span> })
+<span class="fn">Object.freeze</span>(obj)  <span class="cmt">// make immutable</span>
+
+<span class="cmt">// Object.fromEntries</span>
+<span class="kw">const</span> map = [[ <span class="str">'a'</span>, <span class="num">1</span>], [<span class="str">'b'</span>, <span class="num">2</span>]];
+<span class="fn">Object.fromEntries</span>(map); <span class="cmt">// { a: 1, b: 2 }</span>
+
+<span class="cmt">// Shallow vs Deep Clone</span>
+<span class="kw">const</span> shallow = { ...original };   <span class="cmt">// spread</span>
+<span class="kw">const</span> deep = <span class="fn">JSON.parse</span>(<span class="fn">JSON.stringify</span>(original));
+<span class="kw">const</span> deep2 = <span class="fn">structuredClone</span>(original); <span class="cmt">// modern</span></pre>
+    </div>
+  </div>
+
+  <div id="js-dom" class="tab-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">🌳 DOM Manipulation</div>
+        <pre><span class="cmt">// Select elements</span>
+document.<span class="fn">querySelector</span>(<span class="str">'.class'</span>);
+document.<span class="fn">querySelectorAll</span>(<span class="str">'li'</span>);
+document.<span class="fn">getElementById</span>(<span class="str">'id'</span>);
+
+<span class="cmt">// Modify content</span>
+el.textContent = <span class="str">'Safe text'</span>;
+el.innerHTML = <span class="str">'&lt;span&gt;HTML&lt;/span&gt;'</span>;
+
+<span class="cmt">// Classes</span>
+el.classList.<span class="fn">add</span>(<span class="str">'active'</span>);
+el.classList.<span class="fn">remove</span>(<span class="str">'hidden'</span>);
+el.classList.<span class="fn">toggle</span>(<span class="str">'open'</span>);
+el.classList.<span class="fn">contains</span>(<span class="str">'btn'</span>);
+
+<span class="cmt">// Attributes</span>
+el.<span class="fn">setAttribute</span>(<span class="str">'data-id'</span>, <span class="str">'42'</span>);
+el.<span class="fn">getAttribute</span>(<span class="str">'href'</span>);
+el.<span class="fn">removeAttribute</span>(<span class="str">'disabled'</span>);
+
+<span class="cmt">// Create & append</span>
+<span class="kw">const</span> li = document.<span class="fn">createElement</span>(<span class="str">'li'</span>);
+li.textContent = <span class="str">'New item'</span>;
+ul.<span class="fn">appendChild</span>(li);
+ul.<span class="fn">insertBefore</span>(li, ul.firstChild);</pre>
+      </div>
+      <div class="card">
+        <div class="card-title">🎯 Events</div>
+        <pre><span class="cmt">// addEventListener</span>
+btn.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, <span class="fn">handler</span>);
+btn.<span class="fn">removeEventListener</span>(<span class="str">'click'</span>, <span class="fn">handler</span>);
+
+<span class="cmt">// Event object</span>
+btn.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, (e) => {
+  e.<span class="fn">preventDefault</span>();   <span class="cmt">// stop default</span>
+  e.<span class="fn">stopPropagation</span>(); <span class="cmt">// stop bubbling</span>
+  console.<span class="fn">log</span>(e.target); <span class="cmt">// clicked element</span>
+});
+
+<span class="cmt">// Event Delegation (efficient!)</span>
+document.<span class="fn">querySelector</span>(<span class="str">'ul'</span>)
+  .<span class="fn">addEventListener</span>(<span class="str">'click'</span>, (e) => {
+    <span class="kw">if</span> (e.target.matches(<span class="str">'li'</span>)) {
+      console.<span class="fn">log</span>(e.target.textContent);
+    }
+  });
+
+<span class="cmt">// Common Events</span>
+<span class="cmt">// click, dblclick, mouseover, mouseout</span>
+<span class="cmt">// keydown, keyup, keypress</span>
+<span class="cmt">// submit, change, input, focus, blur</span>
+<span class="cmt">// scroll, resize, load, DOMContentLoaded</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <div id="js-async" class="tab-content">
+    <div class="card">
+      <div class="card-title">⚡ Promises, Async/Await & Fetch API</div>
+      <div class="two-col">
+        <div>
+          <pre><span class="cmt">// Promise chain</span>
+<span class="fn">fetch</span>(<span class="str">'https://api.example.com/users'</span>)
+  .<span class="fn">then</span>(res => res.<span class="fn">json</span>())
+  .<span class="fn">then</span>(data => console.<span class="fn">log</span>(data))
+  .<span class="fn">catch</span>(err => console.<span class="fn">error</span>(err))
+  .<span class="fn">finally</span>(() => console.<span class="fn">log</span>(<span class="str">'done'</span>));
+
+<span class="cmt">// Async/Await (preferred)</span>
+<span class="kw">async function</span> <span class="fn">getUsers</span>() {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'/api/users'</span>);
+    <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> <span class="fn">Error</span>(res.statusText);
+    <span class="kw">const</span> data = <span class="kw">await</span> res.<span class="fn">json</span>();
+    <span class="kw">return</span> data;
+  } <span class="kw">catch</span> (err) {
+    console.<span class="fn">error</span>(<span class="str">'Error:'</span>, err);
+  }
+}</pre>
+        </div>
+        <div>
+          <pre><span class="cmt">// POST request</span>
+<span class="kw">async function</span> <span class="fn">createUser</span>(userData) {
+  <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'/api/users'</span>, {
+    method: <span class="str">'POST'</span>,
+    headers: {
+      <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span>,
+      <span class="str">'Authorization'</span>: <span class="str">`Bearer <span class="kw">${token}</span>`</span>
+    },
+    body: <span class="fn">JSON.stringify</span>(userData)
+  });
+  <span class="kw">return</span> res.<span class="fn">json</span>();
+}
+
+<span class="cmt">// Promise.all — parallel requests</span>
+<span class="kw">const</span> [users, posts] = <span class="kw">await</span> Promise.<span class="fn">all</span>([
+  <span class="fn">fetch</span>(<span class="str">'/api/users'</span>).<span class="fn">then</span>(r => r.<span class="fn">json</span>()),
+  <span class="fn">fetch</span>(<span class="str">'/api/posts'</span>).<span class="fn">then</span>(r => r.<span class="fn">json</span>())
+]);
+
+<span class="cmt">// Promise.allSettled — don't fail on error</span>
+<span class="kw">const</span> results = <span class="kw">await</span> Promise.<span class="fn">allSettled</span>([...]);</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="js-storage" class="tab-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">💾 localStorage & sessionStorage</div>
+        <pre><span class="cmt">// localStorage — persists after tab close</span>
+<span class="fn">localStorage.setItem</span>(<span class="str">'user'</span>,
+  <span class="fn">JSON.stringify</span>({ name: <span class="str">'Alice'</span> }));
+
+<span class="kw">const</span> user = <span class="fn">JSON.parse</span>(
+  <span class="fn">localStorage.getItem</span>(<span class="str">'user'</span>));
+
+<span class="fn">localStorage.removeItem</span>(<span class="str">'user'</span>);
+<span class="fn">localStorage.clear</span>();
+
+<span class="cmt">// sessionStorage — clears on tab close</span>
+<span class="fn">sessionStorage.setItem</span>(<span class="str">'token'</span>, <span class="str">'abc123'</span>);
+
+<span class="cmt">// Helper utility</span>
+<span class="kw">const</span> storage = {
+  <span class="fn">get</span>: (k) => <span class="fn">JSON.parse</span>(<span class="fn">localStorage.getItem</span>(k)),
+  <span class="fn">set</span>: (k,v) => <span class="fn">localStorage.setItem</span>(k, <span class="fn">JSON.stringify</span>(v)),
+  <span class="fn">del</span>: (k) => <span class="fn">localStorage.removeItem</span>(k)
+};</pre>
+      </div>
+      <div class="card">
+        <div class="card-title">🚨 Error Handling</div>
+        <pre><span class="cmt">// try-catch-finally</span>
+<span class="kw">try</span> {
+  <span class="kw">const</span> result = JSON.<span class="fn">parse</span>(<span class="str">'invalid'</span>);
+} <span class="kw">catch</span> (err) {
+  <span class="kw">if</span> (err <span class="kw">instanceof</span> SyntaxError) {
+    console.<span class="fn">error</span>(<span class="str">'JSON Error:'</span>, err.message);
+  } <span class="kw">else</span> {
+    <span class="kw">throw</span> err; <span class="cmt">// re-throw unknown errors</span>
+  }
+} <span class="kw">finally</span> {
+  console.<span class="fn">log</span>(<span class="str">'Always runs'</span>);
+}
+
+<span class="cmt">// Custom Error class</span>
+<span class="kw">class</span> ValidationError <span class="kw">extends</span> Error {
+  <span class="fn">constructor</span>(message, field) {
+    <span class="kw">super</span>(message);
+    this.name = <span class="str">'ValidationError'</span>;
+    this.field = field;
+  }
+}
+
+<span class="kw">throw new</span> <span class="fn">ValidationError</span>(
+  <span class="str">'Invalid email'</span>, <span class="str">'email'</span>);</pre>
+      </div>
+    </div>
+  </div>
+
+  <div id="js-interview" class="tab-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">🎯 Top JS Interview Questions — Beginner</div>
+        <ul class="iq-list">
+          <li><span class="iq-num">Q1</span> What is the difference between <code>==</code> and <code>===</code>?</li>
+          <li><span class="iq-num">Q2</span> What is hoisting in JavaScript?</li>
+          <li><span class="iq-num">Q3</span> Explain the difference between <code>var</code>, <code>let</code>, and <code>const</code>.</li>
+          <li><span class="iq-num">Q4</span> What is a closure? Give a real-world example.</li>
+          <li><span class="iq-num">Q5</span> What is the difference between <code>null</code> and <code>undefined</code>?</li>
+          <li><span class="iq-num">Q6</span> What is the event loop? Explain the call stack.</li>
+          <li><span class="iq-num">Q7</span> What is a Promise? How is it different from a callback?</li>
+          <li><span class="iq-num">Q8</span> Explain <code>this</code> keyword in different contexts.</li>
+          <li><span class="iq-num">Q9</span> What is the difference between <code>map</code>, <code>filter</code>, and <code>reduce</code>?</li>
+          <li><span class="iq-num">Q10</span> What is event bubbling and event capturing?</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">🎯 Top JS Interview Questions — Advanced</div>
+        <ul class="iq-list">
+          <li><span class="iq-num">Q11</span> Explain the prototype chain and prototypal inheritance.</li>
+          <li><span class="iq-num">Q12</span> What is the difference between <code>call</code>, <code>apply</code>, and <code>bind</code>?</li>
+          <li><span class="iq-num">Q13</span> How does JavaScript handle memory management and garbage collection?</li>
+          <li><span class="iq-num">Q14</span> What are WeakMap and WeakSet? When would you use them?</li>
+          <li><span class="iq-num">Q15</span> Explain generators and iterators.</li>
+          <li><span class="iq-num">Q16</span> What is debouncing and throttling?</li>
+          <li><span class="iq-num">Q17</span> How do Proxies work in JavaScript?</li>
+          <li><span class="iq-num">Q18</span> Explain the Module pattern and ES6 modules.</li>
+          <li><span class="iq-num">Q19</span> What are micro-tasks vs macro-tasks in the event loop?</li>
+          <li><span class="iq-num">Q20</span> How does <code>async/await</code> work under the hood?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     REACT SECTION
+════════════════════════════════════════ -->
+<section id="react" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(97,218,251,.15)">⚛️</div>
+    <div>
+      <h2 style="color:#61dafb">React.js</h2>
+      <p>A JavaScript library for building user interfaces</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab(this,'react-basics')">Basics & JSX</div>
+    <div class="tab" onclick="switchTab(this,'react-hooks')">Hooks</div>
+    <div class="tab" onclick="switchTab(this,'react-router')">Router & Forms</div>
+    <div class="tab" onclick="switchTab(this,'react-state')">Redux Toolkit</div>
+    <div class="tab" onclick="switchTab(this,'react-perf')">Performance</div>
+    <div class="tab" onclick="switchTab(this,'react-structure')">Project Structure</div>
+    <div class="tab" onclick="switchTab(this,'react-interview')">Interview</div>
+  </div>
+
+  <div id="react-basics" class="tab-content active">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title" style="color:#61dafb">⚛️ Functional Component</div>
+        <pre><span class="cmt">// Basic component</span>
+<span class="kw">import</span> React <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="kw">function</span> <span class="fn">UserCard</span>({ name, role, avatar }) {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="attr">className</span>=<span class="val">"user-card"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">{avatar}</span> <span class="attr">alt</span>=<span class="val">{name}</span> <span class="tag">/&gt;</span>
+      <span class="tag">&lt;h2&gt;</span>{name}<span class="tag">&lt;/h2&gt;</span>
+      <span class="tag">&lt;p&gt;</span>{role}<span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}
+
+<span class="kw">export default</span> UserCard;
+
+<span class="cmt">// Usage</span>
+<span class="tag">&lt;UserCard</span>
+  <span class="attr">name</span>=<span class="val">"Alice"</span>
+  <span class="attr">role</span>=<span class="val">"Developer"</span>
+  <span class="attr">avatar</span>=<span class="val">"/img/alice.jpg"</span>
+<span class="tag">/&gt;</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:#61dafb">📝 JSX Rules</div>
+        <pre><span class="cmt">// JSX must return ONE root element</span>
+<span class="kw">return</span> (
+  <span class="tag">&lt;&gt;</span> <span class="cmt">// Fragment shorthand</span>
+    <span class="tag">&lt;h1&gt;</span>Title<span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span>Paragraph<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/&gt;</span>
+);
+
+<span class="cmt">// class → className</span>
+<span class="tag">&lt;div</span> <span class="attr">className</span>=<span class="val">"container"</span><span class="tag">&gt;</span>
+
+<span class="cmt">// for → htmlFor</span>
+<span class="tag">&lt;label</span> <span class="attr">htmlFor</span>=<span class="val">"email"</span><span class="tag">&gt;</span>
+
+<span class="cmt">// Self-closing tags required</span>
+<span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"..."</span> <span class="tag">/&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span> <span class="tag">/&gt;</span>
+
+<span class="cmt">// JS expressions in {}</span>
+<span class="tag">&lt;p&gt;</span>{isLoggedIn ? <span class="str">'Welcome'</span> : <span class="str">'Login'</span>}<span class="tag">&lt;/p&gt;</span>
+
+<span class="cmt">// List rendering with keys</span>
+{items.<span class="fn">map</span>(item => (
+  <span class="tag">&lt;li</span> <span class="attr">key</span>=<span class="val">{item.id}</span><span class="tag">&gt;</span>{item.name}<span class="tag">&lt;/li&gt;</span>
+))}</pre>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:#61dafb">📋 Props</div>
+        <pre><span class="cmt">// Props are read-only</span>
+<span class="kw">function</span> <span class="fn">Button</span>({
+  children,
+  variant = <span class="str">'primary'</span>,  <span class="cmt">// default prop</span>
+  onClick,
+  disabled = <span class="kw">false</span>,
+  ...rest                 <span class="cmt">// rest props</span>
+}) {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;button</span>
+      <span class="attr">className</span>=<span class="val">{`btn btn-${variant}`}</span>
+      <span class="attr">onClick</span>=<span class="val">{onClick}</span>
+      <span class="attr">disabled</span>=<span class="val">{disabled}</span>
+      {<span class="attr">...rest</span>}
+    <span class="tag">&gt;</span>
+      {children}
+    <span class="tag">&lt;/button&gt;</span>
+  );
+}
+
+<span class="cmt">// Children pattern</span>
+<span class="tag">&lt;Button</span> <span class="attr">variant</span>=<span class="val">"secondary"</span>
+        <span class="attr">onClick</span>=<span class="val">{handleClick}</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;span&gt;</span>Click me<span class="tag">&lt;/span&gt;</span>
+<span class="tag">&lt;/Button&gt;</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <div id="react-hooks" class="tab-content">
+    <div class="hook-grid">
+      <div class="hook-card">
+        <div class="hook-name">useState</div>
+        <div class="hook-desc">Local state management in components</div>
+        <pre><span class="kw">const</span> [count, setCount] = <span class="fn">useState</span>(<span class="num">0</span>);
+<span class="kw">const</span> [user, setUser] = <span class="fn">useState</span>(<span class="kw">null</span>);
+
+<span class="cmt">// Functional update (safe with batching)</span>
+<span class="fn">setCount</span>(prev => prev + <span class="num">1</span>);
+
+<span class="cmt">// Object state</span>
+<span class="fn">setUser</span>(prev => ({ ...prev, name: <span class="str">'Alice'</span> }));</pre>
+      </div>
+      <div class="hook-card">
+        <div class="hook-name">useEffect</div>
+        <div class="hook-desc">Side effects — data fetching, subscriptions, DOM</div>
+        <pre><span class="cmt">// Run on every render</span>
+<span class="fn">useEffect</span>(() => { ... });
+
+<span class="cmt">// Run once (mount)</span>
+<span class="fn">useEffect</span>(() => { ... }, []);
+
+<span class="cmt">// Run when dependency changes</span>
+<span class="fn">useEffect</span>(() => {
+  <span class="fn">fetchUser</span>(userId);
+}, [userId]);
+
+<span class="cmt">// Cleanup function</span>
+<span class="fn">useEffect</span>(() => {
+  <span class="kw">const</span> sub = <span class="fn">subscribe</span>(id);
+  <span class="kw">return</span> () => sub.<span class="fn">unsubscribe</span>();
+}, [id]);</pre>
+      </div>
+      <div class="hook-card">
+        <div class="hook-name">useContext</div>
+        <div class="hook-desc">Consume context without prop drilling</div>
+        <pre><span class="cmt">// Create context</span>
+<span class="kw">const</span> ThemeContext = <span class="fn">createContext</span>(<span class="str">'light'</span>);
+
+<span class="cmt">// Provider</span>
+<span class="tag">&lt;ThemeContext.Provider</span> <span class="attr">value</span>=<span class="val">"dark"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;App</span> <span class="tag">/&gt;</span>
+<span class="tag">&lt;/ThemeContext.Provider&gt;</span>
+
+<span class="cmt">// Consumer</span>
+<span class="kw">const</span> theme = <span class="fn">useContext</span>(ThemeContext);</pre>
+      </div>
+      <div class="hook-card">
+        <div class="hook-name">useRef</div>
+        <div class="hook-desc">DOM reference or mutable value without re-render</div>
+        <pre><span class="cmt">// DOM Reference</span>
+<span class="kw">const</span> inputRef = <span class="fn">useRef</span>(<span class="kw">null</span>);
+<span class="tag">&lt;input</span> <span class="attr">ref</span>=<span class="val">{inputRef}</span> <span class="tag">/&gt;</span>
+inputRef.current.<span class="fn">focus</span>();
+
+<span class="cmt">// Mutable value (no re-render)</span>
+<span class="kw">const</span> timerRef = <span class="fn">useRef</span>(<span class="kw">null</span>);
+timerRef.current = <span class="fn">setInterval</span>(fn, <span class="num">1000</span>);
+<span class="fn">clearInterval</span>(timerRef.current);</pre>
+      </div>
+      <div class="hook-card">
+        <div class="hook-name">useMemo</div>
+        <div class="hook-desc">Memoize expensive computed values</div>
+        <pre><span class="kw">const</span> sortedList = <span class="fn">useMemo</span>(() => {
+  <span class="kw">return</span> [...items].<span class="fn">sort</span>((a,b) =>
+    a.name.<span class="fn">localeCompare</span>(b.name)
+  );
+}, [items]); <span class="cmt">// only recalculate when items changes</span></pre>
+      </div>
+      <div class="hook-card">
+        <div class="hook-name">useCallback</div>
+        <div class="hook-desc">Memoize callback functions to prevent child re-renders</div>
+        <pre><span class="kw">const</span> handleSubmit = <span class="fn">useCallback</span>((e) => {
+  e.<span class="fn">preventDefault</span>();
+  <span class="fn">submitForm</span>(formData);
+}, [formData]); <span class="cmt">// stable reference</span>
+
+<span class="cmt">// Used with React.memo children</span>
+<span class="tag">&lt;ChildComponent</span>
+  <span class="attr">onSubmit</span>=<span class="val">{handleSubmit}</span>
+<span class="tag">/&gt;</span></pre>
+      </div>
+      <div class="hook-card">
+        <div class="hook-name">useReducer</div>
+        <div class="hook-desc">Complex state logic — alternative to useState</div>
+        <pre><span class="kw">function</span> <span class="fn">reducer</span>(state, action) {
+  <span class="kw">switch</span>(action.type) {
+    <span class="kw">case</span> <span class="str">'increment'</span>:
+      <span class="kw">return</span> { ...state, count: state.count+<span class="num">1</span> };
+    <span class="kw">default</span>: <span class="kw">return</span> state;
+  }
+}
+
+<span class="kw">const</span> [state, dispatch] =
+  <span class="fn">useReducer</span>(reducer, { count: <span class="num">0</span> });
+<span class="fn">dispatch</span>({ type: <span class="str">'increment'</span> });</pre>
+      </div>
+      <div class="hook-card">
+        <div class="hook-name">Custom Hook</div>
+        <div class="hook-desc">Reuse stateful logic across components</div>
+        <pre><span class="kw">function</span> <span class="fn">useFetch</span>(url) {
+  <span class="kw">const</span> [data, setData] = <span class="fn">useState</span>(<span class="kw">null</span>);
+  <span class="kw">const</span> [loading, setLoading] = <span class="fn">useState</span>(<span class="kw">true</span>);
+  <span class="kw">const</span> [error, setError] = <span class="fn">useState</span>(<span class="kw">null</span>);
+
+  <span class="fn">useEffect</span>(() => {
+    <span class="fn">fetch</span>(url)
+      .<span class="fn">then</span>(r => r.<span class="fn">json</span>())
+      .<span class="fn">then</span>(setData)
+      .<span class="fn">catch</span>(setError)
+      .<span class="fn">finally</span>(() => <span class="fn">setLoading</span>(<span class="kw">false</span>));
+  }, [url]);
+
+  <span class="kw">return</span> { data, loading, error };
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div id="react-router" class="tab-content">
+    <div class="card">
+      <div class="card-title">🗺️ React Router v6</div>
+      <pre><span class="kw">import</span> { BrowserRouter, Routes, Route, Link,
+         useNavigate, useParams, Navigate }
+  <span class="kw">from</span> <span class="str">'react-router-dom'</span>;
+
+<span class="cmt">// App.jsx</span>
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;BrowserRouter&gt;</span>
+      <span class="tag">&lt;nav&gt;</span>
+        <span class="tag">&lt;Link</span> <span class="attr">to</span>=<span class="val">"/"</span><span class="tag">&gt;</span>Home<span class="tag">&lt;/Link&gt;</span>
+        <span class="tag">&lt;Link</span> <span class="attr">to</span>=<span class="val">"/about"</span><span class="tag">&gt;</span>About<span class="tag">&lt;/Link&gt;</span>
+      <span class="tag">&lt;/nav&gt;</span>
+      <span class="tag">&lt;Routes&gt;</span>
+        <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="val">"/"</span> <span class="attr">element</span>=<span class="val">{&lt;Home /&gt;}</span> <span class="tag">/&gt;</span>
+        <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="val">"/about"</span> <span class="attr">element</span>=<span class="val">{&lt;About /&gt;}</span> <span class="tag">/&gt;</span>
+        <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="val">"/user/:id"</span> <span class="attr">element</span>=<span class="val">{&lt;UserPage /&gt;}</span> <span class="tag">/&gt;</span>
+        <span class="cmt">// Protected Route</span>
+        <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="val">"/dashboard"</span>
+               <span class="attr">element</span>=<span class="val">{isAuth ? &lt;Dashboard /&gt; : &lt;Navigate to="/login" /&gt;}</span> <span class="tag">/&gt;</span>
+        <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="val">"*"</span> <span class="attr">element</span>=<span class="val">{&lt;NotFound /&gt;}</span> <span class="tag">/&gt;</span>
+      <span class="tag">&lt;/Routes&gt;</span>
+    <span class="tag">&lt;/BrowserRouter&gt;</span>
+  );
+}
+
+<span class="cmt">// In a component</span>
+<span class="kw">const</span> { id } = <span class="fn">useParams</span>();           <span class="cmt">// :id from URL</span>
+<span class="kw">const</span> navigate = <span class="fn">useNavigate</span>();
+<span class="fn">navigate</span>(<span class="str">'/dashboard'</span>);              <span class="cmt">// programmatic nav</span>
+<span class="fn">navigate</span>(-<span class="num">1</span>);                         <span class="cmt">// go back</span></pre>
+    </div>
+  </div>
+
+  <div id="react-state" class="tab-content">
+    <div class="card">
+      <div class="card-title">🗃️ Redux Toolkit — Modern Redux</div>
+      <pre><span class="cmt">// store.js</span>
+<span class="kw">import</span> { configureStore } <span class="kw">from</span> <span class="str">'@reduxjs/toolkit'</span>;
+<span class="kw">import</span> counterReducer <span class="kw">from</span> <span class="str">'./counterSlice'</span>;
+
+<span class="kw">export const</span> store = <span class="fn">configureStore</span>({
+  reducer: { counter: counterReducer }
+});
+
+<span class="cmt">// counterSlice.js</span>
+<span class="kw">import</span> { createSlice } <span class="kw">from</span> <span class="str">'@reduxjs/toolkit'</span>;
+
+<span class="kw">export const</span> counterSlice = <span class="fn">createSlice</span>({
+  name: <span class="str">'counter'</span>,
+  initialState: { value: <span class="num">0</span> },
+  reducers: {
+    increment: (state) => { state.value += <span class="num">1</span>; },
+    decrement: (state) => { state.value -= <span class="num">1</span>; },
+    <span class="fn">setCount</span>: (state, action) => {
+      state.value = action.payload;
+    }
+  }
+});
+
+<span class="kw">export const</span> { increment, decrement, setCount }
+  = counterSlice.actions;
+<span class="kw">export default</span> counterSlice.reducer;
+
+<span class="cmt">// In component</span>
+<span class="kw">import</span> { useSelector, useDispatch } <span class="kw">from</span> <span class="str">'react-redux'</span>;
+<span class="kw">import</span> { increment } <span class="kw">from</span> <span class="str">'./counterSlice'</span>;
+
+<span class="kw">const</span> count = <span class="fn">useSelector</span>(state => state.counter.value);
+<span class="kw">const</span> dispatch = <span class="fn">useDispatch</span>();
+<span class="tag">&lt;button</span> <span class="attr">onClick</span>=<span class="val">{() => dispatch(increment())}</span><span class="tag">&gt;</span>+<span class="tag">&lt;/button&gt;</span>
+
+<span class="cmt">// Async thunk — API calls</span>
+<span class="kw">import</span> { createAsyncThunk } <span class="kw">from</span> <span class="str">'@reduxjs/toolkit'</span>;
+
+<span class="kw">export const</span> fetchUsers = <span class="fn">createAsyncThunk</span>(
+  <span class="str">'users/fetchAll'</span>,
+  <span class="kw">async</span> () => {
+    <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'/api/users'</span>);
+    <span class="kw">return</span> res.<span class="fn">json</span>();
+  }
+);</pre>
+    </div>
+  </div>
+
+  <div id="react-perf" class="tab-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">⚡ Performance Optimization</div>
+        <pre><span class="cmt">// React.memo — prevent unnecessary renders</span>
+<span class="kw">const</span> UserCard = React.<span class="fn">memo</span>(({ name, email }) => {
+  <span class="kw">return</span> <span class="tag">&lt;div&gt;</span>{name} — {email}<span class="tag">&lt;/div&gt;</span>;
+});
+
+<span class="cmt">// Lazy loading components</span>
+<span class="kw">import</span> { lazy, Suspense } <span class="kw">from</span> <span class="str">'react'</span>;
+<span class="kw">const</span> Dashboard = <span class="fn">lazy</span>(() =>
+  <span class="kw">import</span>(<span class="str">'./Dashboard'</span>)
+);
+
+<span class="tag">&lt;Suspense</span> <span class="attr">fallback</span>=<span class="val">{&lt;Spinner /&gt;}</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;Dashboard</span> <span class="tag">/&gt;</span>
+<span class="tag">&lt;/Suspense&gt;</span>
+
+<span class="cmt">// Avoid creating objects/functions in JSX</span>
+<span class="cmt">// ❌ Bad — creates new ref each render</span>
+<span class="tag">&lt;Button</span> <span class="attr">style</span>=<span class="val">{{ color: 'red' }}</span> <span class="tag">/&gt;</span>
+<span class="cmt">// ✅ Good</span>
+<span class="kw">const</span> style = { color: <span class="str">'red'</span> };
+<span class="tag">&lt;Button</span> <span class="attr">style</span>=<span class="val">{style}</span> <span class="tag">/&gt;</span>
+
+<span class="cmt">// List virtualization for long lists</span>
+<span class="cmt">// Use react-window or react-virtual</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-title">🎯 React Best Practices</div>
+        <ul class="iq-list">
+          <li>Single Responsibility — one component, one job</li>
+          <li>Extract logic into custom hooks</li>
+          <li>Use <code>key</code> prop correctly in lists (use id, not index)</li>
+          <li>Lift state to lowest common ancestor</li>
+          <li>Avoid <code>useEffect</code> for derived state — compute during render</li>
+          <li>Use TypeScript for large projects</li>
+          <li>Collocate state with where it's used</li>
+          <li>Keep component files under 200 lines</li>
+          <li>Use Error Boundaries for graceful failures</li>
+          <li>Profile with React DevTools before optimizing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="react-structure" class="tab-content">
+    <div class="card">
+      <div class="card-title">📁 Professional React Project Structure</div>
+      <div class="folder-tree">
+<span class="dir">my-app/</span>
+├── <span class="dir">public/</span>
+│   └── <span class="file">index.html</span>
+├── <span class="dir">src/</span>
+│   ├── <span class="dir">assets/</span>          <span style="color:var(--text3)">  # images, fonts</span>
+│   ├── <span class="dir">components/</span>      <span style="color:var(--text3)">  # reusable UI components</span>
+│   │   ├── <span class="dir">ui/</span>          <span style="color:var(--text3)">  # Button, Input, Modal</span>
+│   │   └── <span class="dir">layout/</span>      <span style="color:var(--text3)">  # Header, Footer, Sidebar</span>
+│   ├── <span class="dir">pages/</span>           <span style="color:var(--text3)">  # route-level components</span>
+│   │   ├── <span class="file">Home.jsx</span>
+│   │   ├── <span class="file">Dashboard.jsx</span>
+│   │   └── <span class="file">Profile.jsx</span>
+│   ├── <span class="dir">hooks/</span>           <span style="color:var(--text3)">  # custom hooks</span>
+│   │   ├── <span class="file">useFetch.js</span>
+│   │   └── <span class="file">useAuth.js</span>
+│   ├── <span class="dir">store/</span>           <span style="color:var(--text3)">  # Redux Toolkit</span>
+│   │   ├── <span class="file-special">store.js</span>
+│   │   └── <span class="dir">slices/</span>
+│   │       ├── <span class="file">authSlice.js</span>
+│   │       └── <span class="file">userSlice.js</span>
+│   ├── <span class="dir">services/</span>        <span style="color:var(--text3)">  # API calls</span>
+│   │   ├── <span class="file">api.js</span>
+│   │   └── <span class="file">userService.js</span>
+│   ├── <span class="dir">utils/</span>           <span style="color:var(--text3)">  # helpers</span>
+│   ├── <span class="dir">context/</span>         <span style="color:var(--text3)">  # React Context</span>
+│   ├── <span class="dir">styles/</span>          <span style="color:var(--text3)">  # global CSS</span>
+│   ├── <span class="file-special">App.jsx</span>
+│   └── <span class="file-special">main.jsx</span>
+├── <span class="file">.env</span>
+├── <span class="file">.gitignore</span>
+├── <span class="file-special">package.json</span>
+└── <span class="file">vite.config.js</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="react-interview" class="tab-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">🎯 React Interview Questions — Core</div>
+        <ul class="iq-list">
+          <li><span class="iq-num">Q1</span> What is the difference between state and props?</li>
+          <li><span class="iq-num">Q2</span> What is the Virtual DOM and how does React use it?</li>
+          <li><span class="iq-num">Q3</span> Explain the React component lifecycle (with hooks).</li>
+          <li><span class="iq-num">Q4</span> What are controlled vs uncontrolled components?</li>
+          <li><span class="iq-num">Q5</span> Why do we need a key prop in lists?</li>
+          <li><span class="iq-num">Q6</span> What is the difference between <code>useEffect</code> with and without a dependency array?</li>
+          <li><span class="iq-num">Q7</span> What is prop drilling and how do you avoid it?</li>
+          <li><span class="iq-num">Q8</span> What is React Context? When should you use Redux instead?</li>
+          <li><span class="iq-num">Q9</span> What is <code>React.memo</code>? How is it different from <code>useMemo</code>?</li>
+          <li><span class="iq-num">Q10</span> How do you handle forms in React?</li>
+          <li><span class="iq-num">Q11</span> What are Error Boundaries?</li>
+          <li><span class="iq-num">Q12</span> What is code splitting and lazy loading in React?</li>
+          <li><span class="iq-num">Q13</span> What is the Reconciliation algorithm?</li>
+          <li><span class="iq-num">Q14</span> Explain the Fiber architecture in React.</li>
+          <li><span class="iq-num">Q15</span> What is the difference between <code>useState</code> and <code>useReducer</code>?</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">🎯 React Interview Questions — Advanced</div>
+        <ul class="iq-list">
+          <li><span class="iq-num">Q16</span> What are Higher Order Components (HOC)?</li>
+          <li><span class="iq-num">Q17</span> What is the Render Props pattern?</li>
+          <li><span class="iq-num">Q18</span> How do you optimize a React application with 10,000 list items?</li>
+          <li><span class="iq-num">Q19</span> Explain Concurrent Mode and React 18 features.</li>
+          <li><span class="iq-num">Q20</span> What are Portals in React and when would you use them?</li>
+          <li><span class="iq-num">Q21</span> What is the difference between shallow and deep rendering in tests?</li>
+          <li><span class="iq-num">Q22</span> How does Server-Side Rendering (SSR) work with React?</li>
+          <li><span class="iq-num">Q23</span> What is hydration in React?</li>
+          <li><span class="iq-num">Q24</span> Explain the Compound Component pattern.</li>
+          <li><span class="iq-num">Q25</span> How would you implement authentication in a React app?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     GIT SECTION
+════════════════════════════════════════ -->
+<section id="git" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(240,80,50,.15)">🔴</div>
+    <div>
+      <h2 style="color:#f05032">Git & GitHub</h2>
+      <p>Version Control · Collaboration · Portfolio</p>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">⚙️ Git Setup</div>
+      <div class="git-cmd"><span class="prompt">$</span> git config --global user.name "Your Name"<span class="git-desc">Set name</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git config --global user.email "you@email.com"<span class="git-desc">Set email</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git config --global core.editor "code --wait"<span class="git-desc">Set VS Code as editor</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git config --list<span class="git-desc">View all config</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">🚀 Git Basics</div>
+      <div class="git-cmd"><span class="prompt">$</span> git init<span class="git-desc">Initialize repo</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git clone https://github.com/user/repo.git<span class="git-desc">Clone remote repo</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git status<span class="git-desc">Check changes</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git add .<span class="git-desc">Stage all changes</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git add src/App.jsx<span class="git-desc">Stage specific file</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git commit -m "feat: add user auth"<span class="git-desc">Commit with message</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git push origin main<span class="git-desc">Push to remote</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git pull origin main<span class="git-desc">Pull from remote</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">🌿 Branching</div>
+      <div class="git-cmd"><span class="prompt">$</span> git branch<span class="git-desc">List branches</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git branch feature/login<span class="git-desc">Create branch</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git checkout feature/login<span class="git-desc">Switch branch</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git checkout -b feature/login<span class="git-desc">Create & switch</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git merge feature/login<span class="git-desc">Merge into current</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git branch -d feature/login<span class="git-desc">Delete branch</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git rebase main<span class="git-desc">Rebase onto main</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔍 History & Undo</div>
+      <div class="git-cmd"><span class="prompt">$</span> git log --oneline<span class="git-desc">Compact log</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git log --graph --all<span class="git-desc">Visual branch graph</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git diff HEAD~1<span class="git-desc">Diff with last commit</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git stash<span class="git-desc">Save work temporarily</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git stash pop<span class="git-desc">Restore stash</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git reset --soft HEAD~1<span class="git-desc">Undo commit, keep changes</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git reset --hard HEAD~1<span class="git-desc">Undo commit & changes</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> git revert abc1234<span class="git-desc">Safely undo a commit</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 Conventional Commits Standard</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>When to use</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><code>feat</code></td><td>New feature</td><td><code>feat: add user registration</code></td></tr>
+          <tr><td><code>fix</code></td><td>Bug fix</td><td><code>fix: resolve login redirect loop</code></td></tr>
+          <tr><td><code>docs</code></td><td>Documentation only</td><td><code>docs: update README setup</code></td></tr>
+          <tr><td><code>style</code></td><td>Formatting, no logic</td><td><code>style: format with prettier</code></td></tr>
+          <tr><td><code>refactor</code></td><td>Refactor, no feature/fix</td><td><code>refactor: extract auth hook</code></td></tr>
+          <tr><td><code>test</code></td><td>Add/update tests</td><td><code>test: add unit tests for auth</code></td></tr>
+          <tr><td><code>chore</code></td><td>Build, deps, config</td><td><code>chore: update dependencies</code></td></tr>
+          <tr><td><code>perf</code></td><td>Performance improvement</td><td><code>perf: memoize product list</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔄 GitHub Workflow (Feature Branch)</div>
+    <div class="flow">
+      <div class="flow-step" style="background:rgba(240,80,50,.1);border-color:rgba(240,80,50,.3)">1. Clone/Fork</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:rgba(240,80,50,.1);border-color:rgba(240,80,50,.3)">2. Branch</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:rgba(240,80,50,.1);border-color:rgba(240,80,50,.3)">3. Code</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:rgba(240,80,50,.1);border-color:rgba(240,80,50,.3)">4. Commit</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:rgba(240,80,50,.1);border-color:rgba(240,80,50,.3)">5. Push</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:rgba(240,80,50,.1);border-color:rgba(240,80,50,.3)">6. PR Review</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:rgba(6,214,160,.1);border-color:rgba(6,214,160,.3);color:var(--accent3)">7. Merge 🎉</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     API SECTION
+════════════════════════════════════════ -->
+<section id="api" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(6,214,160,.15)">🌐</div>
+    <div>
+      <h2 style="color:var(--accent3)">API Integration</h2>
+      <p>Fetch API · Axios · REST · Error Handling</p>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">🔌 Axios Setup & Usage</div>
+      <pre><span class="cmt">// Install: npm install axios</span>
+<span class="cmt">// services/api.js — centralized instance</span>
+<span class="kw">import</span> axios <span class="kw">from</span> <span class="str">'axios'</span>;
+
+<span class="kw">const</span> api = axios.<span class="fn">create</span>({
+  baseURL: <span class="str">'https://api.example.com'</span>,
+  timeout: <span class="num">10000</span>,
+  headers: { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> }
+});
+
+<span class="cmt">// Request interceptor — add auth token</span>
+api.interceptors.request.<span class="fn">use</span>((config) => {
+  <span class="kw">const</span> token = <span class="fn">localStorage.getItem</span>(<span class="str">'token'</span>);
+  <span class="kw">if</span> (token) config.headers.Authorization = <span class="str">`Bearer <span class="kw">${token}</span>`</span>;
+  <span class="kw">return</span> config;
+});
+
+<span class="cmt">// Response interceptor — handle errors</span>
+api.interceptors.response.<span class="fn">use</span>(
+  (response) => response,
+  (error) => {
+    <span class="kw">if</span> (error.response?.status === <span class="num">401</span>) {
+      <span class="fn">logout</span>(); <span class="cmt">// redirect to login</span>
+    }
+    <span class="kw">return</span> Promise.<span class="fn">reject</span>(error);
+  }
+);
+
+<span class="kw">export default</span> api;
+
+<span class="cmt">// Usage</span>
+<span class="kw">const</span> { data: users } = <span class="kw">await</span> api.<span class="fn">get</span>(<span class="str">'/users'</span>);
+<span class="kw">const</span> { data } = <span class="kw">await</span> api.<span class="fn">post</span>(<span class="str">'/users'</span>, payload);</pre>
+    </div>
+    <div class="card">
+      <div class="card-title">📊 REST API Methods</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Method</th><th>Purpose</th><th>Body?</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-green">GET</span></td><td>Read data</td><td>No</td><td><code>GET /users</code> <code>GET /users/1</code></td></tr>
+            <tr><td><span class="badge badge-blue">POST</span></td><td>Create data</td><td>Yes</td><td><code>POST /users</code></td></tr>
+            <tr><td><span class="badge badge-yellow">PUT</span></td><td>Full update</td><td>Yes</td><td><code>PUT /users/1</code></td></tr>
+            <tr><td><span class="badge badge-purple">PATCH</span></td><td>Partial update</td><td>Yes</td><td><code>PATCH /users/1</code></td></tr>
+            <tr><td><span class="badge badge-red">DELETE</span></td><td>Remove data</td><td>No</td><td><code>DELETE /users/1</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:12px">
+        <p style="font-size:12px;color:var(--text2);margin-bottom:8px">HTTP Status Codes:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>200 OK</code></td><td>Success</td></tr>
+              <tr><td><code>201 Created</code></td><td>Resource created</td></tr>
+              <tr><td><code>400 Bad Request</code></td><td>Invalid data sent</td></tr>
+              <tr><td><code>401 Unauthorized</code></td><td>Auth required</td></tr>
+              <tr><td><code>403 Forbidden</code></td><td>No permission</td></tr>
+              <tr><td><code>404 Not Found</code></td><td>Resource not found</td></tr>
+              <tr><td><code>500 Server Error</code></td><td>Backend problem</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     DEPLOYMENT SECTION
+════════════════════════════════════════ -->
+<section id="deploy" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(167,139,250,.15)">🚀</div>
+    <div>
+      <h2 style="color:var(--accent2)">Deployment</h2>
+      <p>GitHub Pages · Netlify · Vercel · Render</p>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">📄 GitHub Pages</div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:10px">Free hosting for static sites. Best for HTML/CSS/JS projects and portfolios.</p>
+      <ul class="step-list">
+        <li>Push your code to GitHub repository</li>
+        <li>Go to Settings → Pages</li>
+        <li>Select branch <code>main</code> and <code>/ (root)</code></li>
+        <li>Visit <code>username.github.io/repo-name</code></li>
+      </ul>
+      <div class="tip-box info" style="margin-top:10px"><span class="tip-icon">ℹ️</span><div>For React apps, use <code>gh-pages</code> package. Add <code>"homepage"</code> to package.json and scripts: <code>"predeploy": "npm run build", "deploy": "gh-pages -d dist"</code></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">⚡ Vercel (Recommended for React)</div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:10px">Zero-config deployment. Auto-deploys on every git push. Best for Next.js and React.</p>
+      <div class="git-cmd"><span class="prompt">$</span> npm i -g vercel</div>
+      <div class="git-cmd"><span class="prompt">$</span> vercel login</div>
+      <div class="git-cmd"><span class="prompt">$</span> vercel<span class="git-desc">Deploy current project</span></div>
+      <div class="git-cmd"><span class="prompt">$</span> vercel --prod<span class="git-desc">Deploy to production</span></div>
+      <div class="tip-box tip" style="margin-top:10px"><span class="tip-icon">💡</span><div>Connect GitHub repo in Vercel dashboard for auto-deployments on every push to main.</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">🟢 Netlify</div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:10px">Drag-and-drop or Git-connected deployment. Excellent for JAMstack sites.</p>
+      <ul class="step-list">
+        <li>Run <code>npm run build</code> locally</li>
+        <li>Drag the <code>dist/</code> folder to Netlify drop zone</li>
+        <li>Or connect GitHub repo for CI/CD</li>
+        <li>Set build command and publish directory</li>
+        <li>Configure environment variables in dashboard</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">🔵 Render</div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:10px">Full-stack hosting. Supports static sites, Node.js backends, databases.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Service</th><th>Use case</th><th>Free tier?</th></tr></thead>
+          <tbody>
+            <tr><td>Static Sites</td><td>React, HTML</td><td>✅ Yes</td></tr>
+            <tr><td>Web Services</td><td>Node.js API</td><td>✅ Yes</td></tr>
+            <tr><td>PostgreSQL</td><td>Database</td><td>✅ 90 days</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🌍 Platform Comparison</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Platform</th><th>Best For</th><th>Free Tier</th><th>Custom Domain</th><th>CI/CD</th><th>Rating</th></tr></thead>
+        <tbody>
+          <tr><td>Vercel</td><td>React/Next.js</td><td>✅ Generous</td><td>✅ Free</td><td>✅ Auto</td><td>⭐⭐⭐⭐⭐</td></tr>
+          <tr><td>Netlify</td><td>JAMstack</td><td>✅ Good</td><td>✅ Free</td><td>✅ Auto</td><td>⭐⭐⭐⭐⭐</td></tr>
+          <tr><td>GitHub Pages</td><td>Portfolios</td><td>✅ Always</td><td>✅ Free</td><td>⚙️ Actions</td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>Render</td><td>Full-stack</td><td>✅ Limited</td><td>✅ Free</td><td>✅ Auto</td><td>⭐⭐⭐⭐</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     PROJECTS SECTION
+════════════════════════════════════════ -->
+<section id="projects" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(245,158,11,.15)">🏗️</div>
+    <div>
+      <h2 style="color:var(--accent4)">Project Ideas</h2>
+      <p>Beginner → Intermediate → Advanced</p>
+    </div>
+  </div>
+
+  <div style="margin-bottom:16px"><span class="badge badge-green" style="font-size:12px;padding:4px 12px">BEGINNER</span></div>
+
+  <div class="card-grid">
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-title">🔢 Calculator App</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">HTML + CSS + JavaScript</div>
+        </div>
+        <span class="badge badge-green">Beginner</span>
+      </div>
+      <div class="project-body">
+        <p style="font-size:12px;color:var(--text3);margin-bottom:10px">Features:</p>
+        <ul class="feature-list">
+          <li>Basic arithmetic operations (+, -, ×, ÷)</li>
+          <li>Clear and delete buttons</li>
+          <li>Decimal point support</li>
+          <li>Keyboard input support</li>
+          <li>Responsive UI design</li>
+        </ul>
+        <div class="tip-box info" style="margin-top:12px"><span class="tip-icon">📁</span><div><code>calculator/index.html · style.css · script.js</code></div></div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-title">✅ To-Do App</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">React.js + localStorage</div>
+        </div>
+        <span class="badge badge-green">Beginner</span>
+      </div>
+      <div class="project-body">
+        <p style="font-size:12px;color:var(--text3);margin-bottom:10px">Features:</p>
+        <ul class="feature-list">
+          <li>Add, edit, delete todos</li>
+          <li>Mark complete with checkbox</li>
+          <li>Filter: All, Active, Completed</li>
+          <li>Persist data to localStorage</li>
+          <li>Drag-and-drop reordering</li>
+        </ul>
+        <div class="tip-box info" style="margin-top:12px"><span class="tip-icon">📁</span><div><code>src/components/TodoItem · TodoList · TodoForm</code></div></div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-title">🌤️ Weather App</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">React + OpenWeatherMap API</div>
+        </div>
+        <span class="badge badge-green">Beginner</span>
+      </div>
+      <div class="project-body">
+        <p style="font-size:12px;color:var(--text3);margin-bottom:10px">Features:</p>
+        <ul class="feature-list">
+          <li>Search city by name</li>
+          <li>Current temp, humidity, wind</li>
+          <li>5-day forecast chart</li>
+          <li>Dynamic weather icons</li>
+          <li>Geolocation support</li>
+        </ul>
+        <div class="tip-box info" style="margin-top:12px"><span class="tip-icon">🔑</span><div>Use <code>openweathermap.org/api</code> — free tier available. Store API key in <code>.env</code></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:16px;margin-top:8px"><span class="badge badge-yellow" style="font-size:12px;padding:4px 12px">INTERMEDIATE</span></div>
+
+  <div class="card-grid">
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-title">💼 Portfolio Website</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">React + CSS Animations + Netlify</div>
+        </div>
+        <span class="badge badge-yellow">Intermediate</span>
+      </div>
+      <div class="project-body">
+        <ul class="feature-list">
+          <li>Hero section with animated intro</li>
+          <li>Projects grid with live & code links</li>
+          <li>Skills section with progress bars</li>
+          <li>Contact form (EmailJS or Formspree)</li>
+          <li>Dark/light mode toggle</li>
+          <li>Smooth scroll navigation</li>
+        </ul>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-title">💰 Expense Tracker</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">React + Redux Toolkit + Chart.js</div>
+        </div>
+        <span class="badge badge-yellow">Intermediate</span>
+      </div>
+      <div class="project-body">
+        <ul class="feature-list">
+          <li>Add income and expense entries</li>
+          <li>Category tags (food, rent, etc.)</li>
+          <li>Pie chart breakdown by category</li>
+          <li>Monthly summary view</li>
+          <li>Export to CSV functionality</li>
+        </ul>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-title">🎬 Movie Search App</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">React + OMDB/TMDB API + React Router</div>
+        </div>
+        <span class="badge badge-yellow">Intermediate</span>
+      </div>
+      <div class="project-body">
+        <ul class="feature-list">
+          <li>Search movies with debounced input</li>
+          <li>Movie detail page with routing</li>
+          <li>Favorites list (localStorage)</li>
+          <li>Infinite scroll pagination</li>
+          <li>Genre filter & sorting</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:16px;margin-top:8px"><span class="badge badge-red" style="font-size:12px;padding:4px 12px">ADVANCED</span></div>
+
+  <div class="card-grid">
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-title">🛒 E-Commerce Website</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">React + Redux + Stripe + Firebase</div>
+        </div>
+        <span class="badge badge-red">Advanced</span>
+      </div>
+      <div class="project-body">
+        <ul class="feature-list">
+          <li>Product catalog with filter/sort/search</li>
+          <li>Shopping cart with quantity management</li>
+          <li>User auth (login, register, OAuth)</li>
+          <li>Stripe payment integration</li>
+          <li>Order history & tracking</li>
+          <li>Admin dashboard (manage products)</li>
+        </ul>
+        <div class="folder-tree" style="margin-top:10px;font-size:11px">
+<span class="dir">ecommerce/src/</span>
+├── <span class="dir">pages/</span> Home · Shop · Cart · Checkout · Profile
+├── <span class="dir">components/</span> ProductCard · CartItem · FilterBar
+├── <span class="dir">store/</span> cartSlice · authSlice · productSlice
+└── <span class="dir">services/</span> stripeService · authService · productAPI
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-title">📱 Social Media App</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">React + Firebase + Real-time DB</div>
+        </div>
+        <span class="badge badge-red">Advanced</span>
+      </div>
+      <div class="project-body">
+        <ul class="feature-list">
+          <li>Create, edit, delete posts with images</li>
+          <li>Like, comment, share functionality</li>
+          <li>Follow/unfollow users</li>
+          <li>Real-time notifications</li>
+          <li>Stories feature (24hr expiry)</li>
+          <li>Direct messaging</li>
+          <li>User profile & settings</li>
+        </ul>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-title">🎓 Learning Management System</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">React + Node.js + MongoDB</div>
+        </div>
+        <span class="badge badge-red">Advanced</span>
+      </div>
+      <div class="project-body">
+        <ul class="feature-list">
+          <li>Course creation with video modules</li>
+          <li>Student progress tracking</li>
+          <li>Quizzes with auto-grading</li>
+          <li>Certificate generation (PDF)</li>
+          <li>Instructor & student roles</li>
+          <li>Discussion forum per course</li>
+          <li>Payment integration for premium</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     INTERVIEW SECTION
+════════════════════════════════════════ -->
+<section id="interview" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(239,68,68,.15)">🎯</div>
+    <div>
+      <h2 style="color:var(--accent5)">Interview Preparation</h2>
+      <p>400+ Questions · HTML · CSS · JavaScript · React</p>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="val" style="color:#e34c26">100</div><div class="lbl">HTML Questions</div></div>
+    <div class="stat-card"><div class="val" style="color:#264de4">100</div><div class="lbl">CSS Questions</div></div>
+    <div class="stat-card"><div class="val" style="color:#f7df1e">100</div><div class="lbl">JS Questions</div></div>
+    <div class="stat-card"><div class="val" style="color:#61dafb">100</div><div class="lbl">React Questions</div></div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab(this,'iq-html')">HTML (100)</div>
+    <div class="tab" onclick="switchTab(this,'iq-css')">CSS (100)</div>
+    <div class="tab" onclick="switchTab(this,'iq-js')">JavaScript (100)</div>
+    <div class="tab" onclick="switchTab(this,'iq-react')">React (100)</div>
+    <div class="tab" onclick="switchTab(this,'iq-tips')">Interview Tips</div>
+  </div>
+
+  <div id="iq-html" class="tab-content active">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">🟠 HTML — Q1 to Q25</div>
+        <ul class="iq-list">
+          <li><span class="iq-num">1</span> What does HTML stand for and what is its purpose?</li>
+          <li><span class="iq-num">2</span> What is the difference between HTML and HTML5?</li>
+          <li><span class="iq-num">3</span> Explain block vs inline elements with examples.</li>
+          <li><span class="iq-num">4</span> What is the purpose of DOCTYPE declaration?</li>
+          <li><span class="iq-num">5</span> What is the difference between id and class attributes?</li>
+          <li><span class="iq-num">6</span> What are semantic HTML elements? Why use them?</li>
+          <li><span class="iq-num">7</span> What is the difference between &lt;div&gt; and &lt;section&gt;?</li>
+          <li><span class="iq-num">8</span> What is the alt attribute on images used for?</li>
+          <li><span class="iq-num">9</span> What is the difference between &lt;strong&gt; and &lt;b&gt;?</li>
+          <li><span class="iq-num">10</span> How do you create an accessible form?</li>
+          <li><span class="iq-num">11</span> What are data-* attributes used for?</li>
+          <li><span class="iq-num">12</span> What is the difference between &lt;article&gt; and &lt;section&gt;?</li>
+          <li><span class="iq-num">13</span> How do you embed a YouTube video in HTML?</li>
+          <li><span class="iq-num">14</span> What is the difference between src and href?</li>
+          <li><span class="iq-num">15</span> Explain the purpose of the meta viewport tag.</li>
+          <li><span class="iq-num">16</span> What is the difference between GET and POST in forms?</li>
+          <li><span class="iq-num">17</span> What is ARIA? When should you use it?</li>
+          <li><span class="iq-num">18</span> What are the new HTML5 form input types?</li>
+          <li><span class="iq-num">19</span> What is the difference between defer and async in scripts?</li>
+          <li><span class="iq-num">20</span> What are HTML entities? Give three examples.</li>
+          <li><span class="iq-num">21</span> What is the difference between &lt;thead&gt;, &lt;tbody&gt;, &lt;tfoot&gt;?</li>
+          <li><span class="iq-num">22</span> How do you create a responsive image?</li>
+          <li><span class="iq-num">23</span> What is the purpose of rel="noopener noreferrer"?</li>
+          <li><span class="iq-num">24</span> What is the difference between &lt;canvas&gt; and &lt;svg&gt;?</li>
+          <li><span class="iq-num">25</span> How do you make a website SEO-friendly?</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">🟠 HTML — Q26 to Q50</div>
+        <ul class="iq-list">
+          <li><span class="iq-num">26</span> What is the Web Storage API? localStorage vs sessionStorage?</li>
+          <li><span class="iq-num">27</span> What is the difference between link and @import for CSS?</li>
+          <li><span class="iq-num">28</span> How does the browser parse HTML?</li>
+          <li><span class="iq-num">29</span> What is the critical rendering path?</li>
+          <li><span class="iq-num">30</span> What are microdata and schema.org used for?</li>
+          <li><span class="iq-num">31</span> How do you implement a skip navigation link?</li>
+          <li><span class="iq-num">32</span> What is the difference between &lt;i&gt; and &lt;em&gt;?</li>
+          <li><span class="iq-num">33</span> What is the tabindex attribute used for?</li>
+          <li><span class="iq-num">34</span> What is the picture element in HTML5?</li>
+          <li><span class="iq-num">35</span> How do you create a multi-page form in HTML?</li>
+          <li><span class="iq-num">36</span> What is the details and summary element?</li>
+          <li><span class="iq-num">37</span> What is the difference between cookies and localStorage?</li>
+          <li><span class="iq-num">38</span> How do you create a custom HTML tooltip?</li>
+          <li><span class="iq-num">39</span> What is the output element in HTML5?</li>
+          <li><span class="iq-num">40</span> Explain the iframe element and its security concerns.</li>
+          <li><span class="iq-num">41</span> What is the download attribute on anchor tags?</li>
+          <li><span class="iq-num">42</span> What is content editable in HTML?</li>
+          <li><span class="iq-num">43</span> What is the difference between &lt;header&gt; and &lt;head&gt;?</li>
+          <li><span class="iq-num">44</span> What is a Web Component? Shadow DOM? Custom Elements?</li>
+          <li><span class="iq-num">45</span> How do you optimize HTML for performance?</li>
+          <li><span class="iq-num">46</span> What is preload, prefetch, and preconnect?</li>
+          <li><span class="iq-num">47</span> What is the Open Graph protocol?</li>
+          <li><span class="iq-num">48</span> What are HTML templates (&lt;template&gt; tag)?</li>
+          <li><span class="iq-num">49</span> What is WCAG and what are accessibility levels?</li>
+          <li><span class="iq-num">50</span> How do screen readers interpret HTML? Best practices?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="iq-css" class="tab-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">🔵 CSS — Q1 to Q25</div>
+        <ul class="iq-list">
+          <li><span class="iq-num">1</span> What is CSS specificity? How is it calculated?</li>
+          <li><span class="iq-num">2</span> Explain the Box Model and box-sizing: border-box.</li>
+          <li><span class="iq-num">3</span> What is the difference between margin and padding?</li>
+          <li><span class="iq-num">4</span> How do you center a div horizontally and vertically?</li>
+          <li><span class="iq-num">5</span> What is Flexbox? Explain main axis vs cross axis.</li>
+          <li><span class="iq-num">6</span> What is CSS Grid? When would you use it over Flexbox?</li>
+          <li><span class="iq-num">7</span> What is the difference between display: none and visibility: hidden?</li>
+          <li><span class="iq-num">8</span> What are CSS pseudo-classes vs pseudo-elements?</li>
+          <li><span class="iq-num">9</span> Explain CSS positioning: relative, absolute, fixed, sticky.</li>
+          <li><span class="iq-num">10</span> What is z-index and the stacking context?</li>
+          <li><span class="iq-num">11</span> What is the difference between em and rem?</li>
+          <li><span class="iq-num">12</span> What are CSS Custom Properties (Variables)?</li>
+          <li><span class="iq-num">13</span> How do media queries work? Mobile-first vs desktop-first?</li>
+          <li><span class="iq-num">14</span> What is the difference between transition and animation?</li>
+          <li><span class="iq-num">15</span> What properties can be safely animated for performance?</li>
+          <li><span class="iq-num">16</span> What is the BEM naming convention?</li>
+          <li><span class="iq-num">17</span> What is SASS/SCSS? Key features over plain CSS?</li>
+          <li><span class="iq-num">18</span> What is the cascade in CSS?</li>
+          <li><span class="iq-num">19</span> How do you implement a responsive navigation?</li>
+          <li><span class="iq-num">20</span> What is the difference between inline, block, and inline-block?</li>
+          <li><span class="iq-num">21</span> What is a CSS reset vs normalize.css?</li>
+          <li><span class="iq-num">22</span> What is the float property and clearfix?</li>
+          <li><span class="iq-num">23</span> What is the difference between grid-template-columns auto-fill vs auto-fit?</li>
+          <li><span class="iq-num">24</span> What is the object-fit property?</li>
+          <li><span class="iq-num">25</span> How do CSS Grid areas work?</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">🔵 CSS — Q26 to Q50</div>
+        <ul class="iq-list">
+          <li><span class="iq-num">26</span> What is clamp() and when do you use it?</li>
+          <li><span class="iq-num">27</span> What are Container Queries in CSS?</li>
+          <li><span class="iq-num">28</span> How do you implement a CSS-only accordion?</li>
+          <li><span class="iq-num">29</span> What is the will-change property?</li>
+          <li><span class="iq-num">30</span> Explain CSS logical properties.</li>
+          <li><span class="iq-num">31</span> What is the :has() selector?</li>
+          <li><span class="iq-num">32</span> What is CSS Grid subgrid?</li>
+          <li><span class="iq-num">33</span> How do you create a CSS custom checkbox?</li>
+          <li><span class="iq-num">34</span> What is the difference between viewport units vw, vh, dvh?</li>
+          <li><span class="iq-num">35</span> What are CSS layers (@layer)?</li>
+          <li><span class="iq-num">36</span> How do you implement dark mode with CSS?</li>
+          <li><span class="iq-num">37</span> What is the difference between :nth-child and :nth-of-type?</li>
+          <li><span class="iq-num">38</span> How do you optimize CSS for performance?</li>
+          <li><span class="iq-num">39</span> What is Critical CSS?</li>
+          <li><span class="iq-num">40</span> What is CSS-in-JS? Pros and cons?</li>
+          <li><span class="iq-num">41</span> What are Tailwind CSS utility classes?</li>
+          <li><span class="iq-num">42</span> How do you handle CSS for print media?</li>
+          <li><span class="iq-num">43</span> What is the aspect-ratio property?</li>
+          <li><span class="iq-num">44</span> What is isolation: isolate used for?</li>
+          <li><span class="iq-num">45</span> How do you create a multi-column layout in CSS?</li>
+          <li><span class="iq-num">46</span> What is CSS scroll-snap?</li>
+          <li><span class="iq-num">47</span> What are CSS @supports queries?</li>
+          <li><span class="iq-num">48</span> How do you implement a CSS sticky header?</li>
+          <li><span class="iq-num">49</span> What is content-visibility and how does it affect performance?</li>
+          <li><span class="iq-num">50</span> What is the difference between gap and margin in Flexbox/Grid?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="iq-js" class="tab-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">🟡 JavaScript — Q1 to Q25</div>
+        <ul class="iq-list">
+          <li><span class="iq-num">1</span> What is JavaScript and how is it different from Java?</li>
+          <li><span class="iq-num">2</span> Explain the difference between var, let, and const.</li>
+          <li><span class="iq-num">3</span> What is hoisting? How does it affect var vs let/const?</li>
+          <li><span class="iq-num">4</span> What is a closure and what problems does it solve?</li>
+          <li><span class="iq-num">5</span> Explain == vs === in JavaScript.</li>
+          <li><span class="iq-num">6</span> What is the event loop? Explain with an example.</li>
+          <li><span class="iq-num">7</span> What is the difference between null and undefined?</li>
+          <li><span class="iq-num">8</span> Explain the this keyword in different contexts.</li>
+          <li><span class="iq-num">9</span> What is a Promise? How does it work?</li>
+          <li><span class="iq-num">10</span> What is async/await? How is it different from .then()?</li>
+          <li><span class="iq-num">11</span> What is the difference between synchronous and asynchronous code?</li>
+          <li><span class="iq-num">12</span> Explain array methods: map, filter, reduce.</li>
+          <li><span class="iq-num">13</span> What is destructuring? Give examples for objects and arrays.</li>
+          <li><span class="iq-num">14</span> What is the spread and rest operator?</li>
+          <li><span class="iq-num">15</span> What is event bubbling and event capturing?</li>
+          <li><span class="iq-num">16</span> What is event delegation and why is it useful?</li>
+          <li><span class="iq-num">17</span> What is the difference between call, apply, and bind?</li>
+          <li><span class="iq-num">18</span> What is prototype and prototypal inheritance?</li>
+          <li><span class="iq-num">19</span> What are arrow functions and how do they differ from regular?</li>
+          <li><span class="iq-num">20</span> What is the difference between deep copy and shallow copy?</li>
+          <li><span class="iq-num">21</span> What are JavaScript modules? import vs require?</li>
+          <li><span class="iq-num">22</span> What is a generator function?</li>
+          <li><span class="iq-num">23</span> What is debouncing vs throttling? When to use each?</li>
+          <li><span class="iq-num">24</span> What is optional chaining and nullish coalescing?</li>
+          <li><span class="iq-num">25</span> How does error handling work in async/await?</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">🟡 JavaScript — Q26 to Q50</div>
+        <ul class="iq-list">
+          <li><span class="iq-num">26</span> What is the difference between localStorage, sessionStorage, and cookies?</li>
+          <li><span class="iq-num">27</span> Explain WeakMap and WeakSet use cases.</li>
+          <li><span class="iq-num">28</span> What is a Symbol in JavaScript?</li>
+          <li><span class="iq-num">29</span> What is memoization? Implement it.</li>
+          <li><span class="iq-num">30</span> What is currying? Give an example.</li>
+          <li><span class="iq-num">31</span> Explain the Proxy object in JavaScript.</li>
+          <li><span class="iq-num">32</span> What is the difference between forEach and for...of?</li>
+          <li><span class="iq-num">33</span> What are micro-tasks vs macro-tasks?</li>
+          <li><span class="iq-num">34</span> What is IIFE (Immediately Invoked Function Expression)?</li>
+          <li><span class="iq-num">35</span> How does garbage collection work in JavaScript?</li>
+          <li><span class="iq-num">36</span> What is the Fetch API? How do you handle errors?</li>
+          <li><span class="iq-num">37</span> What is CORS and how do you handle it?</li>
+          <li><span class="iq-num">38</span> What is the difference between setTimeout(fn, 0) and a Promise?</li>
+          <li><span class="iq-num">39</span> How do you implement an Observable/PubSub pattern?</li>
+          <li><span class="iq-num">40</span> What is the difference between Object.freeze and const?</li>
+          <li><span class="iq-num">41</span> Implement Array.prototype.flat from scratch.</li>
+          <li><span class="iq-num">42</span> What is tail call optimization?</li>
+          <li><span class="iq-num">43</span> What is a tagged template literal?</li>
+          <li><span class="iq-num">44</span> What are Iterables and Iterators in JS?</li>
+          <li><span class="iq-num">45</span> What is the difference between in operator and hasOwnProperty?</li>
+          <li><span class="iq-num">46</span> What are JavaScript design patterns?</li>
+          <li><span class="iq-num">47</span> How do you implement a rate limiter in JavaScript?</li>
+          <li><span class="iq-num">48</span> What is the difference between structuredClone and JSON.parse(JSON.stringify)?</li>
+          <li><span class="iq-num">49</span> What is Reflect in JavaScript?</li>
+          <li><span class="iq-num">50</span> Explain how Web Workers work.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="iq-react" class="tab-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">⚛️ React — Q1 to Q25</div>
+        <ul class="iq-list">
+          <li><span class="iq-num">1</span> What is React and why was it created?</li>
+          <li><span class="iq-num">2</span> What is the Virtual DOM and how does React use it?</li>
+          <li><span class="iq-num">3</span> What is JSX? Is it mandatory in React?</li>
+          <li><span class="iq-num">4</span> What is the difference between props and state?</li>
+          <li><span class="iq-num">5</span> What are functional components vs class components?</li>
+          <li><span class="iq-num">6</span> Explain the React component lifecycle.</li>
+          <li><span class="iq-num">7</span> What is useState? When would you use useReducer instead?</li>
+          <li><span class="iq-num">8</span> What is useEffect? What are the cleanup function rules?</li>
+          <li><span class="iq-num">9</span> What is the purpose of the key prop in lists?</li>
+          <li><span class="iq-num">10</span> What is prop drilling and how do you solve it?</li>
+          <li><span class="iq-num">11</span> What is React Context? When should you NOT use it?</li>
+          <li><span class="iq-num">12</span> What are controlled vs uncontrolled components?</li>
+          <li><span class="iq-num">13</span> What is React.memo and when would you use it?</li>
+          <li><span class="iq-num">14</span> What is useMemo vs useCallback? When do you need them?</li>
+          <li><span class="iq-num">15</span> What is a custom hook? Create a useFetch hook.</li>
+          <li><span class="iq-num">16</span> What is the difference between useRef and useState?</li>
+          <li><span class="iq-num">17</span> What are Error Boundaries in React?</li>
+          <li><span class="iq-num">18</span> What is React Router? How does client-side routing work?</li>
+          <li><span class="iq-num">19</span> How do you implement protected routes in React?</li>
+          <li><span class="iq-num">20</span> What is Redux? When would you use it over Context?</li>
+          <li><span class="iq-num">21</span> What is Redux Toolkit? How does it simplify Redux?</li>
+          <li><span class="iq-num">22</span> What are React Hooks rules?</li>
+          <li><span class="iq-num">23</span> How do you handle forms in React?</li>
+          <li><span class="iq-num">24</span> What is code splitting and lazy loading in React?</li>
+          <li><span class="iq-num">25</span> How do you make API calls in React?</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">⚛️ React — Q26 to Q50</div>
+        <ul class="iq-list">
+          <li><span class="iq-num">26</span> What is reconciliation in React?</li>
+          <li><span class="iq-num">27</span> What is the React Fiber architecture?</li>
+          <li><span class="iq-num">28</span> What are Higher Order Components (HOCs)?</li>
+          <li><span class="iq-num">29</span> What is the Render Props pattern?</li>
+          <li><span class="iq-num">30</span> What are React Portals and when would you use them?</li>
+          <li><span class="iq-num">31</span> How do you optimize a React app for performance?</li>
+          <li><span class="iq-num">32</span> What is React 18's Concurrent Mode?</li>
+          <li><span class="iq-num">33</span> What is the useTransition hook?</li>
+          <li><span class="iq-num">34</span> What is the useDeferredValue hook?</li>
+          <li><span class="iq-num">35</span> What is Server-Side Rendering (SSR) in React?</li>
+          <li><span class="iq-num">36</span> What is Next.js and how does it extend React?</li>
+          <li><span class="iq-num">37</span> What is hydration in React?</li>
+          <li><span class="iq-num">38</span> How do you test React components?</li>
+          <li><span class="iq-num">39</span> What is React Query? How is it different from Redux?</li>
+          <li><span class="iq-num">40</span> What is Zustand? When would you use it?</li>
+          <li><span class="iq-num">41</span> Explain the Compound Component pattern with an example.</li>
+          <li><span class="iq-num">42</span> What is the Container/Presentational pattern?</li>
+          <li><span class="iq-num">43</span> How do you implement infinite scroll in React?</li>
+          <li><span class="iq-num">44</span> What is virtual list rendering and when is it needed?</li>
+          <li><span class="iq-num">45</span> How do you handle authentication state globally in React?</li>
+          <li><span class="iq-num">46</span> What is Storybook and how is it used with React?</li>
+          <li><span class="iq-num">47</span> What are React Server Components?</li>
+          <li><span class="iq-num">48</span> How do you implement an optimistic UI update?</li>
+          <li><span class="iq-num">49</span> What are accessibility best practices in React?</li>
+          <li><span class="iq-num">50</span> How would you architect a large-scale React application?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="iq-tips" class="tab-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">🎯 Interview Do's</div>
+        <ul class="feature-list">
+          <li>Think aloud and explain your reasoning</li>
+          <li>Ask clarifying questions before coding</li>
+          <li>Start with brute force, then optimize</li>
+          <li>Use STAR method for behavioral questions</li>
+          <li>Practice on whiteboard / paper</li>
+          <li>Research the company's tech stack before</li>
+          <li>Prepare 2-3 projects to talk about in depth</li>
+          <li>Know your resume inside out</li>
+          <li>Ask thoughtful questions at the end</li>
+          <li>Send a thank-you email within 24 hours</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">🚫 Interview Don'ts</div>
+        <ul class="feature-list">
+          <li>Don't rush into coding without understanding</li>
+          <li>Don't panic when you don't know — say "I'd look it up"</li>
+          <li>Don't bad-mouth previous employers</li>
+          <li>Don't memorize answers — understand concepts</li>
+          <li>Don't neglect soft skills</li>
+          <li>Don't lie about skills you don't have</li>
+          <li>Don't forget to test your code</li>
+          <li>Don't focus only on the answer — process matters</li>
+          <li>Don't miss the DS&A basics (arrays, objects, complexity)</li>
+          <li>Don't forget to practice mock interviews</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">📚 Study Plan (4-Week)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Week</th><th>Focus</th><th>Goal</th></tr></thead>
+            <tbody>
+              <tr><td>Week 1</td><td>HTML & CSS deep dive</td><td>Master layout & semantics</td></tr>
+              <tr><td>Week 2</td><td>JavaScript core concepts</td><td>Closures, async, DOM</td></tr>
+              <tr><td>Week 3</td><td>React + hooks + patterns</td><td>Build 2 projects</td></tr>
+              <tr><td>Week 4</td><td>Mock interviews + system design</td><td>50+ interview Q practice</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">💰 Salary Negotiation Tips</div>
+        <ul class="feature-list">
+          <li>Research market rates (Glassdoor, Levels.fyi)</li>
+          <li>Always give a range, not a single number</li>
+          <li>Let them make the first offer if possible</li>
+          <li>Negotiate total comp: base + equity + benefits</li>
+          <li>Get all offers in writing</li>
+          <li>It's okay to ask for time to decide (48-72 hours)</li>
+          <li>Counter even if the offer seems good</li>
+          <li>Know your BATNA (best alternative)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip-box tip">
+      <span class="tip-icon">🏆</span>
+      <div><strong>Industry Insight:</strong> Employers hire based on 3 things: Can you do the job? Will you do the job? Will you be a good culture fit? Your technical skills matter, but communication and problem-solving approach matter equally. Build real projects, contribute to open source, and write about what you learn.</div>
+    </div>
+  </div>
+</section>
+
+</div><!-- end .content -->
+</main>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(item => {
+    if (item.getAttribute('onclick')?.includes(`'${id}'`)) {
+      item.classList.add('active');
+    }
+  });
+  document.getElementById('main').scrollTop = 0;
+  window.scrollTo(0, 0);
+  // Close mobile sidebar
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+function switchTab(el, contentId) {
+  const parent = el.closest('.section') || document;
+  const tabGroup = el.closest('.tabs');
+  tabGroup.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const section = el.closest('section');
+  section.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  section.querySelector('#' + contentId).classList.add('active');
+}
+</script>
+</body>
+</html>
